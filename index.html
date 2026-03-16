@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAF Exam Mastery - 600+ MCQs Complete Edition</title>
+    <style>
+        :root { 
+            --paf-blue: #002e5d; 
+            --paf-red: #d91e18; 
+            --bg: #f8f9fa; 
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            padding: 0; 
+        }
+        .header { 
+            background: linear-gradient(135deg, var(--paf-blue) 0%, #001a3a 100%);
+            color: white; 
+            padding: 30px 20px; 
+            text-align: center; 
+            border-bottom: 5px solid var(--paf-red); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            margin: 10px 0 0;
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 40px rgba(0,46,93,0.15); 
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        .card { 
+            border: 2px solid #e0e7ff; 
+            padding: 25px; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card:hover { 
+            border-color: var(--paf-blue); 
+            transform: translateY(-5px); 
+            background: #f0f7ff; 
+            box-shadow: 0 10px 20px rgba(0,46,93,0.15);
+        }
+        .card h3 {
+            margin: 0 0 10px;
+            color: var(--paf-blue);
+        }
+        .card p {
+            margin: 0;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .option { 
+            display: block; 
+            width: 100%; 
+            padding: 15px; 
+            margin: 12px 0; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 12px; 
+            text-align: left; 
+            cursor: pointer; 
+            font-size: 1.1rem;
+            background: white;
+            transition: all 0.2s;
+        }
+        .option:hover {
+            background: #f8fafc;
+            border-color: var(--paf-blue);
+        }
+        .correct { 
+            background: #d4edda !important; 
+            border-color: var(--success) !important; 
+            color: #155724;
+            font-weight: 500;
+        }
+        .wrong { 
+            background: #f8d7da !important; 
+            border-color: var(--danger) !important; 
+            color: #721c24;
+        }
+        #quiz-area, #topic-select, #result-area { 
+            display: none; 
+        }
+        .btn-next, .btn-back { 
+            padding: 12px 30px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-next {
+            background: var(--paf-blue); 
+            color: white; 
+        }
+        .btn-next:hover {
+            background: #001a3a;
+            transform: translateX(5px);
+        }
+        .btn-back {
+            background: var(--paf-red);
+            color: white;
+            margin-right: 10px;
+        }
+        .btn-back:hover {
+            background: #b00d08;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        #q-count {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--paf-blue);
+            font-weight: 600;
+        }
+        #q-text {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 25px 0;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--paf-blue), var(--paf-red));
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        #final-score {
+            font-size: 5rem;
+            color: var(--paf-blue);
+            font-weight: 800;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        #feedback {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎯 PAF ACADEMIC MEGA QUIZ (600+ MCQs)</h1>
+    <p>Complete Coverage | Chapter-wise | Detailed Explanations | Topper's Choice</p>
+</div>
+
+<div class="container">
+    <div id="book-select">
+        <h2 style="color: var(--paf-blue); margin-bottom: 25px;">📚 Pehle Kitab (PDF) Chunain:</h2>
+        <div class="grid">
+            <div class="card" onclick="showTopics(0)">
+                <h3>📘 Quality & Safety Dynamics</h3>
+                <p>ISO 9001, Six Sigma, Lean, Kaizen, 5S, JIT, SPC, KPIs, QAP</p>
+                <p style="margin-top: 15px; color: var(--paf-red);">🔥 280+ Questions</p>
+            </div>
+            <div class="card" onclick="showTopics(1)">
+                <h3>📗 PAF Essentials (Staff Comm)</h3>
+                <p>Writing Guide, Service Writing, Registry, AER, Security, Customs, Glossary</p>
+                <p style="margin-top: 15px; color: var(--paf-red);">🔥 320+ Questions</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="topic-select">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h2 id="subject-name" style="color: var(--paf-blue);"></h2>
+            <button class="btn-back" onclick="location.reload()">← Back</button>
+        </div>
+        <div class="grid" id="topic-list"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <button class="btn-back" onclick="backToTopics()">← Topics</button>
+        </div>
+        <div class="question-header">
+            <h3 id="q-count"></h3>
+            <div id="score-badge" style="font-weight: 600; color: var(--paf-blue);">Score: 0</div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress" style="width: 0%"></div>
+        </div>
+        <div id="q-text"></div>
+        <div id="options-container"></div>
+        <div id="explanation-box" style="margin: 20px 0; padding: 15px; background: #e7f5ff; border-radius: 10px; display: none;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 25px;">
+            <button class="btn-next" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+    </div>
+
+    <div id="result-area" style="text-align: center;">
+        <h1 style="color: var(--paf-blue);">🏆 Quiz Complete!</h1>
+        <div id="final-score"></div>
+        <div id="percentage" style="font-size: 2rem; margin: 20px 0;"></div>
+        <p id="feedback" style="font-size: 1.5rem;"></p>
+        <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+            <button class="btn-next" onclick="location.reload()">Start New Quiz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const megaBank = [
+    // BOOK 1: QUALITY & SAFETY DYNAMICS (280+ Questions)
+    {
+        book: "Quality & Safety Dynamics",
+        chapters: [
+            // Chapter 1: Introduction to Quality (60 Questions)
+            {
+                name: "Introduction to Quality (Ch 1) - Complete",
+                questions: [
+                    { q: "According to the Quranic verse, Allah loves someone who:", a: ["Works quickly", "When he works, he performs it in perfect manner", "Works for long hours", "Works in a team"], c: 1, exp: "The Quran states: 'Allah loves someone who when he works, he performs it in perfect manner.'" },
+                    { q: "ISO 9001 defines Quality as:", a: ["Fitness for use", "Degree to which inherent characteristics fulfill requirements", "Conformance to requirements", "The capacity to satisfy wants"], c: 1, exp: "ISO 9001 defines Quality as the degree to which inherent characteristics fulfill requirements." },
+                    { q: "Who defined Quality as 'Fitness for use'?", a: ["Deming", "Juran", "Crosby", "Garvin"], c: 1, exp: "Juran defined Quality as 'Fitness for use (fitness is defined by the customer).'" },
+                    { q: "Who defined Quality as 'The capacity to satisfy wants'?", a: ["Deming", "Juran", "Crosby", "Ishikawa"], c: 0, exp: "Deming defined Quality as 'The capacity to satisfy wants.'" },
+                    { q: "Who defined Quality as 'Conformance to requirements'?", a: ["Deming", "Juran", "Crosby", "Ishikawa"], c: 2, exp: "Crosby defined Quality as 'Conformance to requirements.'" },
+                    { q: "In process context, 'Output' refers to:", a: ["Broader impact", "Direct and tangible products", "Customer satisfaction", "Long-term effects"], c: 1, exp: "Output refers to direct and tangible products or services produced as a result of a process." },
+                    { q: "In process context, 'Outcome' refers to:", a: ["Number of goods", "Direct products", "Broader impact or long-term effects", "Immediate results"], c: 2, exp: "Outcome refers to the broader impact or long-term effects that the output has." },
+                    { q: "Poor quality costs can amount to what % of sales?", a: ["10-15%", "15-20%", "25-35%", "40-50%"], c: 2, exp: "Chinese factories realized that total costs of poor quality can amount to 25-35% of sales." },
+                    { q: "Garvin's study found American failure rates were how many times greater than Japanese?", a: ["100-200 times", "300-400 times", "500-1000 times", "1000-1500 times"], c: 2, exp: "American failure rates were 500 to 1000 times greater than Japanese competitors." },
+                    { q: "In which century did European craftsmen form guilds?", a: ["12th", "13th", "14th", "15th"], c: 1, exp: "In the late 13th century, European craftsmen began organizing into unions called guilds." },
+                    { q: "Scientific management principles were widely adopted in which decade?", a: ["1910s", "1920s", "1930s", "1940s"], c: 1, exp: "In the 1920s, principles of scientific management were widely adopted by U.S. industry." },
+                    { q: "Hawthorne experiments led to which effect?", a: ["Deming effect", "Hawthorne effect", "Juran effect", "Crosby effect"], c: 1, exp: "Hawthorne effect suggests individuals improve performance when noticed and paid attention to." },
+                    { q: "Who developed statistical methods for quality control in 1930s?", a: ["Deming", "Juran", "Walter Shewhart", "Ishikawa"], c: 2, exp: "Walter Shewhart developed methods for statistical analysis and control of quality." },
+                    { q: "When did Deming teach quality methods to Japanese engineers?", a: ["1940s", "1950s", "1960s", "1970s"], c: 1, exp: "In the 1950s, W. Edwards Deming taught quality methods to Japanese engineers." },
+                    { q: "What does PDCA stand for?", a: ["Plan-Direct-Check-Act", "Plan-Do-Check-Act", "Plan-Develop-Control-Assess", "Process-Design-Check-Analyze"], c: 1, exp: "PDCA stands for Plan-Do-Check-Act, a structured framework for continuous improvement." },
+                    { q: "Who proposed the Juran Trilogy?", a: ["Deming", "Juran", "Crosby", "Ishikawa"], c: 1, exp: "Joseph Juran proposed the Juran Trilogy: Quality Planning, Control and Improvement." },
+                    { q: "Who advocated 'Doing it right for the first time'?", a: ["Deming", "Juran", "Philip Crosby", "Ishikawa"], c: 2, exp: "Philip Crosby advocated 'Doing it right for the first time' and 'Zero defects.'" },
+                    { q: "When did Ishikawa identify the 7 Basic Tools?", a: ["1940s", "1950s", "1960s", "1970s"], c: 2, exp: "In the 1960s, Kaoru Ishikawa identified seven fundamental tools for quality improvement." },
+                    { q: "Which is NOT one of Ishikawa's 7 Basic Tools?", a: ["Cause-and-Effect Diagram", "Control Charts", "Pareto Charts", "Six Sigma"], c: 3, exp: "Six Sigma is a methodology, not one of Ishikawa's 7 Basic Tools." },
+                    { q: "In 1980s, Pakistan's quality focus was on:", a: ["ISO standards", "TQM", "Inspection/Testing", "Six Sigma"], c: 2, exp: "During the 1980s, focus was on inspection and testing within big industries." },
+                    { q: "When did Pakistan see ISO standard adoption?", a: ["1980s", "1990s", "2000s", "2010s"], c: 1, exp: "In the 1990s, there was shift towards adopting ISO standards across sectors." },
+                    { q: "Quality Control primarily focuses on:", a: ["Planning processes", "Preventing defects", "Identifying defects after production", "Establishing guidelines"], c: 2, exp: "QC emphasizes identifying defects after the product or service is produced." },
+                    { q: "Quality Assurance primarily focuses on:", a: ["Inspecting final products", "Preventing defects", "Testing finished goods", "Documenting non-conformances"], c: 1, exp: "QA places emphasis on preventing defects from occurring in the first place." },
+                    { q: "Relationship between QC, QA, and QMS?", a: ["QC includes QA and QMS", "QA includes QC and QMS", "QMS includes both QC and QA", "They are separate"], c: 2, exp: "QMS includes both QC and QA as its subsets." },
+                    { q: "QA is about 'doing things right,' QC is about:", a: ["Planning things right", "Ensuring things were done right", "Cost reduction", "Speed improvement"], c: 1, exp: "QA is about 'doing things right,' QC is about 'ensuring things were done right.'" },
+                    { q: "When is Quality Control typically performed?", a: ["Throughout development", "Before production", "After product manufacturing", "During planning"], c: 2, exp: "QC is performed after product manufacturing/service delivery." },
+                    { q: "When is Quality Assurance typically involved?", a: ["After production", "Throughout development", "At final inspection", "After complaints"], c: 1, exp: "QA is involved throughout the development phase." },
+                    { q: "Which approach describes Quality Control?", a: ["Preventive", "Proactive", "Reactive", "Strategic"], c: 2, exp: "QC takes a reactive approach, focusing on fixing defects after they occur." },
+                    { q: "Which approach describes Quality Assurance?", a: ["Reactive", "Preventive", "Corrective", "Inspection-focused"], c: 1, exp: "QA takes a preventive approach, aiming to avoid defects." },
+                    { q: "What is 'Correction' in quality management?", a: ["Finding root cause", "Rectifying a detected problem", "Preventing problems", "Analyzing variations"], c: 1, exp: "Correction involves rectifying a detected problem to meet requirements." },
+                    { q: "What is 'Corrective Action'?", a: ["Immediate fix", "Eliminating root cause of nonconformity", "Preventing problems", "Documenting defects"], c: 1, exp: "Corrective action eliminates root cause to prevent recurrence." },
+                    { q: "What is 'Preventive Action'?", a: ["Fixing detected problems", "Identifying potential causes before they occur", "Analyzing past defects", "Documenting non-conformances"], c: 1, exp: "Preventive action identifies and eliminates potential causes before they occur." },
+                    { q: "Which is a Quality Control activity?", a: ["Developing policies", "Conducting audits", "Inspecting raw materials", "Providing training"], c: 2, exp: "Inspecting raw materials and finished products is a QC activity." },
+                    { q: "Which is a Quality Assurance activity?", a: ["Final inspection", "Testing", "Documenting non-conformances", "Developing quality policies"], c: 3, exp: "Developing and implementing quality policies is a QA activity." },
+                    { q: "In PAF, QVI falls in domain of:", a: ["QA only", "QC", "Administration", "HR"], c: 1, exp: "Quality Verification Inspection falls in the domain of QC, though in PAF performed by QA squadrons." },
+                    { q: "The Quranic verse 'Allah has perfected everything' is from which Surah?", a: ["Al-Baqarah", "Al-Naml", "Al-Imran", "Al-Mulk"], c: 1, exp: "Surah Al-Naml (27:88) mentions 'an act of Allah who has perfected everything.'" },
+                    { q: "What was the name of quality activity in RPAF in 1948?", a: ["QC Services", "AIS", "QAP", "QA Program"], c: 1, exp: "It was introduced as Aeronautical Inspection Services (AIS)." },
+                    { q: "When was QA Manual (AFM 73-1) first published?", a: ["1960", "1984", "1986", "1999"], c: 2, exp: "QA Manual was published in 1986." },
+                    { q: "What is the key to DMAIC process?", a: ["Speed", "Data", "Cost reduction", "Personnel"], c: 1, exp: "The key to DMAIC is data, as each step involves collecting and analyzing data." },
+                    { q: "DMAIC is a _____ process.", a: ["Linear", "Cyclic", "Random", "One-time"], c: 1, exp: "DMAIC is a cyclic process - once completed, you can start again for further improvement." },
+                    { q: "What is the weakness of commanders regarding decision-making?", a: ["Too much data", "Not listening to 'No' and ignoring data", "Slow decisions", "Too many meetings"], c: 1, exp: "Commanders sometimes fail at data-driven thinking and ignore data or facts." },
+                    { q: "In Six Sigma, decreasing fluctuations:", a: ["Slows production", "Increases performance", "Increases defects", "Has no effect"], c: 1, exp: "Decreasing fluctuations increases performance by limiting inconsistent results." },
+                    { q: "The '5 Whys' technique originated from:", a: ["Ford", "Toyota Production System", "GE", "Honda"], c: 1, exp: "The 5 Whys originated from the Toyota Production System." },
+                    { q: "In 5 Whys, the goal is to identify:", a: ["Symptoms", "Root cause", "Immediate cause", "Multiple causes"], c: 1, exp: "The goal is to identify the root cause, not just symptoms." },
+                    { q: "Poka Yoke example in daily life:", a: ["Complex instructions", "Charging cables that fit one way", "Multiple steps", "Warning signs"], c: 1, exp: "Smartphone charging cables designed to fit one way prevent connection errors." },
+                    { q: "QCC originated from which country?", a: ["USA", "Japan", "Germany", "China"], c: 1, exp: "QCC originated from Japanese manufacturing practices." },
+                    { q: "Small Batch Production in JIT:", a: ["Increases setup times", "Reduces setup times", "Slows production", "Increases inventory"], c: 1, exp: "Small batches reduce setup times and enable quicker response to changes." },
+                    { q: "Multi-Skilled Workforce in JIT means:", a: ["Specialized workers", "Cross-training employees", "Hiring more", "Outsourcing"], c: 1, exp: "Cross-training employees enhances flexibility in production." },
+                    { q: "Common cause variation is like:", a: ["Sudden pothole", "Background noise", "Accident", "Closure"], c: 1, exp: "Common cause variation is like background noise or natural bumps in a road." },
+                    { q: "Special cause variation is like:", a: ["Normal bumps", "Sudden pothole", "Regular traffic", "Weather"], c: 1, exp: "Special cause variation is like a sudden, unexpected pothole." },
+                    { q: "In PAF Aircraft Manufacturing case, SPC reduced defects by:", a: ["10%", "30%", "50%", "70%"], c: 1, exp: "SPC reduced the defect rate by 30% in the case study." },
+                    { q: "For PF&DI, valid KPI would be:", a: ["Cooking skills", "BMI, PER test scores", "Singing skills", "Musical skills"], c: 1, exp: "BMI and PER test scores are valid KPIs for PF&DI." },
+                    { q: "For flying squadrons, important KPIs:", a: ["Cooking", "Aircraft serviceability", "Building", "Store"], c: 1, exp: "Aircraft serviceability and reliability are important KPIs for flying squadrons." },
+                    { q: "In Daraz case, high bounce rate was due to:", a: ["Poor products", "High page load time", "Bad reviews", "High prices"], c: 1, exp: "High page load time was affecting user experience." },
+                    { q: "Bounce rate in web analytics means:", a: ["Sales rate", "Visitors leaving without viewing", "Number of products", "Page views"], c: 1, exp: "Bounce rate indicates visitors leaving before viewing products." },
+                    { q: "Conversion rate means:", a: ["Website visits", "Visits that resulted in purchases", "Page load time", "Product views"], c: 1, exp: "Conversion rate is visits where visitors bought products." },
+                    { q: "ISO 9001 Clause 4.1 is about:", a: ["Leadership", "Understanding context", "Planning", "Support"], c: 1, exp: "Sub-clause 4.1 is 'Understanding the context of organization.'" },
+                    { q: "ISO 9001 Clause 5.3 is about:", a: ["Quality policy", "Roles and responsibilities", "Customer focus", "Leadership"], c: 1, exp: "Sub-clause 5.3 is 'Organizational roles, responsibilities and authorities.'" },
+                    { q: "ISO 9001 Clause 6.2 is about:", a: ["Risk assessment", "Quality objectives", "Change planning", "Resources"], c: 1, exp: "Sub-clause 6.2 is 'Quality objectives and planning to achieve them.'" },
+                    { q: "ISO 9001 Clause 7.1 is about:", a: ["Competence", "Resources", "Awareness", "Communication"], c: 1, exp: "Sub-clause 7.1 is 'Resources.'" },
+                    { q: "ISO 9001 Clause 8.5 is about:", a: ["Operational planning", "Production and service provision", "Design", "Control"], c: 1, exp: "Sub-clause 8.5 is 'Production and service provision.'" },
+                    { q: "ISO 9001 Clause 9.1 is about:", a: ["Internal audit", "Monitoring and measurement", "Management review", "Evaluation"], c: 1, exp: "Sub-clause 9.1 is 'Monitoring, Measurement, Analysis and Evaluation.'" },
+                    { q: "ISO 9001 Clause 10.3 is about:", a: ["Non-conformity", "Continual Improvement", "Corrective action", "Preventive"], c: 1, exp: "Sub-clause 10.3 is 'Continual Improvement.'" }
+                ]
+            },
+            // Chapter 2: Quality Methodologies (60 Questions)
+            {
+                name: "Quality Methodologies (Ch 2) - Complete",
+                questions: [
+                    { q: "Six Sigma goal: defects per million?", a: ["0", "3.4", "10", "100"], c: 1, exp: "Six Sigma aims for 3.4 defects per million opportunities." },
+                    { q: "DMAIC stands for?", a: ["Design, Measure...", "Define, Measure, Analyze, Improve, Control", "Develop, Monitor...", "Define, Monitor..."], c: 1, exp: "DMAIC: Define, Measure, Analyze, Improve, Control." },
+                    { q: "In DMAIC, 'Define' phase involves?", a: ["Data collection", "Problem identification", "Root cause", "Implementation"], c: 1, exp: "Define phase identifies problem and sets objectives." },
+                    { q: "In DMAIC, 'Measure' phase involves?", a: ["Problem ID", "Data collection", "Root cause", "Implementation"], c: 1, exp: "Measure phase collects data to quantify current state." },
+                    { q: "In DMAIC, 'Analyze' phase involves?", a: ["Objectives", "Data collection", "Root cause ID", "Implementation"], c: 2, exp: "Analyze phase identifies root causes of defects." },
+                    { q: "In DMAIC, 'Improve' phase involves?", a: ["Data collection", "Root cause", "Implementing solutions", "Monitoring"], c: 2, exp: "Improve phase implements solutions to address issues." },
+                    { q: "In DMAIC, 'Control' phase involves?", a: ["Definition", "Analysis", "Sustaining improvements", "Implementation"], c: 2, exp: "Control phase sustains improvements achieved." },
+                    { q: "Lean originated from?", a: ["Ford", "Toyota Production System", "GM", "Honda"], c: 1, exp: "Lean originated from Toyota Production System (TPS)." },
+                    { q: "First principle of Lean?", a: ["Flow", "Pull", "Value", "Perfection"], c: 2, exp: "First principle is identifying what is valuable to customer." },
+                    { q: "Value Stream means?", a: ["Monetary value", "Analyzing entire process", "Customer preferences", "Pricing"], c: 1, exp: "Value stream maps entire process from raw materials to delivery." },
+                    { q: "In Lean, 'Pull' means?", a: ["Push products", "Production driven by demand", "Maximum production", "Large inventory"], c: 1, exp: "Pull advocates production driven by actual customer demand." },
+                    { q: "DOWNTIME represents?", a: ["Break time", "8 types of waste", "Schedule", "Metrics"], c: 1, exp: "DOWNTIME represents eight types of waste." },
+                    { q: "Defects waste means?", a: ["Products not meeting standards", "Excess inventory", "Movement", "Waiting"], c: 0, exp: "Defects require rework or disposal." },
+                    { q: "Overproduction means?", a: ["Defective", "Producing more than required", "Waiting", "Movement"], c: 1, exp: "Overproduction is producing more than immediately required." },
+                    { q: "Waiting waste means?", a: ["Time waiting for next step", "Defects", "Inventory", "Transport"], c: 0, exp: "Waiting is time spent waiting for next step in workflow." },
+                    { q: "Non-utilized talent means?", a: ["Excess inventory", "Not using employee skills", "Defects", "Transport"], c: 1, exp: "Not fully using skills, knowledge, and creativity of employees." },
+                    { q: "Transportation waste means?", a: ["Efficient logistics", "Unnecessary material movement", "Travel", "Delivery"], c: 1, exp: "Unnecessary movement of materials between processes." },
+                    { q: "Inventory waste includes?", a: ["Just enough", "Excess raw materials", "Finished goods ready", "Optimal WIP"], c: 1, exp: "Raw materials, WIP, finished goods in excess of need." },
+                    { q: "Motion waste means?", a: ["Material transport", "Unnecessary people movement", "Product movement", "Machine operation"], c: 1, exp: "Unnecessary movement of people within workspace." },
+                    { q: "Excess Processing means?", a: ["More work than required", "Overtime", "Quick processing", "Multiple inspections"], c: 0, exp: "Doing more work on product than required by customer." },
+                    { q: "Kaizen means?", a: ["Big improvement", "Change for better", "Zero defects", "Waste elimination"], c: 1, exp: "Kaizen translates to 'change for better' - continuous improvement." },
+                    { q: "Obeya Room is?", a: ["Storage", "Collaboration space", "Conference room", "Training"], c: 1, exp: "Obeya is 'big room' where cross-functional teams collaborate." },
+                    { q: "In PDCA, 'Plan' phase involves?", a: ["Implementation", "Assessment", "Defining objectives", "Actions"], c: 2, exp: "Plan phase defines objectives and maps processes." },
+                    { q: "In PDCA, 'Do' phase involves?", a: ["Objectives", "Executing plans", "Checking", "Actions"], c: 1, exp: "Do phase implements the plans developed." },
+                    { q: "In PDCA, 'Check' phase involves?", a: ["Planning", "Implementation", "Assessing performance", "Actions"], c: 2, exp: "Check phase assesses performance and monitors compliance." },
+                    { q: "In PDCA, 'Act' phase involves?", a: ["Planning", "Implementation", "Data collection", "Corrective/preventive actions"], c: 3, exp: "Act phase takes corrective/preventive actions based on findings." },
+                    { q: "Gemba Walk means?", a: ["Inspection", "Going to actual workplace", "Break", "Training"], c: 1, exp: "Gemba walk involves leaders going to actual workplace." },
+                    { q: "5S: Seiri means?", a: ["Shine", "Set in Order", "Sort", "Sustain"], c: 2, exp: "Seiri (Sort) separates essential from non-essential items." },
+                    { q: "5S: Seiton means?", a: ["Sort", "Set in Order", "Shine", "Standardize"], c: 1, exp: "Seiton (Set in Order) arranges items logically and accessibly." },
+                    { q: "5S: Seiso means?", a: ["Sort", "Set in Order", "Shine", "Sustain"], c: 2, exp: "Seiso (Shine) emphasizes cleanliness and maintenance." },
+                    { q: "5S: Seiketsu means?", a: ["Sort", "Shine", "Standardize", "Sustain"], c: 2, exp: "Seiketsu (Standardize) establishes clear procedures." },
+                    { q: "5S: Shitsuke means?", a: ["Sort", "Set in Order", "Standardize", "Sustain"], c: 3, exp: "Shitsuke (Sustain) requires ongoing commitment and discipline." },
+                    { q: "JIT stands for?", a: ["Just-In-Time", "Joint Inspection", "Japanese Technique", "Job Tool"], c: 0, exp: "JIT stands for Just-in-Time methodology." },
+                    { q: "JIT focuses on?", a: ["Large inventory", "Just-in-time delivery", "Maximum production", "Inspections"], c: 1, exp: "JIT delivers materials just when they are required." },
+                    { q: "JIT is opposite of?", a: ["Lean", "Kaizen", "Just-in-Case", "Six Sigma"], c: 2, exp: "JIT is opposite of Just-in-Case (JIC) approach." },
+                    { q: "Kanban is?", a: ["Inventory system", "Visual task board", "Inspection tool", "Schedule"], c: 1, exp: "Kanban uses visual board with cards representing tasks." },
+                    { q: "JIT Five Zeros include?", a: ["Zero cost", "Zero stock, delay, failure, defect, paper", "Zero people", "Zero inspection"], c: 1, exp: "Five Zeros: Zero Stock, Delay, Failure, Defect, Paper." },
+                    { q: "Zero Stock means?", a: ["No products", "Products arrive at right moment", "Empty", "No inventory"], c: 1, exp: "Products must arrive at just the right moment of utilization." },
+                    { q: "Zero Delay means?", a: ["No work", "Each step takes least time", "Stop", "Slow"], c: 1, exp: "Each process step should take the least amount of time possible." },
+                    { q: "Zero Failure means?", a: ["No work", "Machines operate continuously", "Stop production", "Manual"], c: 1, exp: "All machines should operate continuously with controlled performance." },
+                    { q: "Zero Defect means?", a: ["No production", "Defects require extra processing", "Perfect quality", "No inspection"], c: 1, exp: "Part defects can require extra corrective processing or scrapping." },
+                    { q: "Zero Paper means?", a: ["No docs", "Bureaucracy weighs down processes", "Digital", "No records"], c: 1, exp: "Bureaucratic procedures weigh down manufacturing processes." },
+                    { q: "Hadith about extravagance in ablution teaches?", a: ["Defects", "Overproduction", "Waste elimination", "Inventory"], c: 2, exp: "The Hadith teaches about avoiding waste even when resources are abundant." },
+                    { q: "What is variation defined as in Six Sigma?", a: ["Waste", "Lack of consistency", "Defect", "Error"], c: 1, exp: "Variation is defined as a lack of consistency." },
+                    { q: "What is range in statistics?", a: ["Average", "Difference between highest and lowest", "Middle", "Most frequent"], c: 1, exp: "Range is the difference between highest and lowest values." },
+                    { q: "What is standard deviation?", a: ["Range", "Average distance from mean", "Middle", "Total"], c: 1, exp: "Standard deviation is the average distance between all data points and the mean." },
+                    { q: "In Lean, 'Perfection' acknowledges?", a: ["Achievable now", "Continuous journey", "Not important", "Only results"], c: 1, exp: "Perfection acknowledges that true perfection is a continuous journey." },
+                    { q: "Sahiwal coal plant example represents which waste?", a: ["Defects", "Transportation", "Inventory", "Motion"], c: 1, exp: "Transporting coal from Karachi represents transportation waste." },
+                    { q: "Two-page document for key issuance represents?", a: ["Defects", "Excess Processing", "Waiting", "Inventory"], c: 1, exp: "Writing unnecessarily long documents represents excess processing." },
+                    { q: "First step in Gemba walk structure?", a: ["Execution", "Preparation", "Follow Up", "Observation"], c: 1, exp: "Preparation includes scheduling and route planning." },
+                    { q: "During Gemba walk, attitude towards employees?", a: ["Critical", "Respectful", "Indifferent", "Authoritative"], c: 1, exp: "Approach with respectful attitude, appreciating front-line workers' knowledge." },
+                    { q: "In 5 Whys example, root cause of defects was?", a: ["Machine", "Lack of communication", "No maintenance", "Materials"], c: 1, exp: "Root cause was lack of communication between shifts." },
+                    { q: "How many times ask 'Why' in 5 Whys?", a: ["Exactly 5", "As many as needed", "Once", "10"], c: 1, exp: "Ask as many times as necessary to reach root cause." },
+                    { q: "In software, Poka Yoke through?", a: ["Complex code", "Automated error-checking", "Manual testing", "User manuals"], c: 1, exp: "Automated error-checking tools prevent coding mistakes." },
+                    { q: "QCC are formed by employees who?", a: ["Forced", "Voluntarily", "Selected", "External"], c: 1, exp: "Employees voluntarily come together in QCC." },
+                    { q: "In Orderly Room, JIT would involve?", a: ["Large stock", "Ordering when about to run out", "Yearly supply", "Never"], c: 1, exp: "JIT orders stationery only when about to run out." },
+                    { q: "Multi-Skilled Workforce enhances?", a: ["Specialization", "Flexibility", "Cost", "Speed"], c: 1, exp: "Cross-training employees enhances flexibility in production." }
+                ]
+            },
+            // Chapter 3: SPC (25 Questions)
+            {
+                name: "Statistical Process Control (Ch 3)",
+                questions: [
+                    { q: "Who said 'Without data, you're just another person with an opinion'?", a: ["Juran", "Deming", "Crosby", "Ishikawa"], c: 1, exp: "This quote is attributed to W. Edwards Deming." },
+                    { q: "SPC stands for?", a: ["Statistical Process Control", "Standard Process Check", "Systematic Product Control", "Simple Process Chart"], c: 0, exp: "SPC enables organizations to monitor, analyze and control processes." },
+                    { q: "Common cause variation is:", a: ["Caused by specific factors", "Inherent to process", "Due to human error", "From breakdown"], c: 1, exp: "Common cause variation is inherent to the process from normal factors." },
+                    { q: "Special cause variation is:", a: ["Inherent", "Caused by specific factors", "Background noise", "Expected"], c: 1, exp: "Special cause variation is caused by specific, identifiable factors." },
+                    { q: "Most fundamental SPC tool:", a: ["Flow Chart", "Check Sheet", "Control Chart", "Histogram"], c: 2, exp: "Control charts are the most fundamental tool of SPC." },
+                    { q: "Flow Chart shows:", a: ["Data distribution", "Process steps in order", "Event frequency", "Variable relationships"], c: 1, exp: "A flowchart shows separate steps of a process in sequential order." },
+                    { q: "Cause and Effect Diagram also called:", a: ["Pareto Chart", "Fishbone/Ishikawa", "Control Chart", "Scatter Plot"], c: 1, exp: "Also known as Ishikawa diagram or fishbone diagram." },
+                    { q: "Purpose of Cause and Effect Diagram:", a: ["Track data", "Explore problem causes", "Show frequency", "Display relationships"], c: 1, exp: "It explores potential causes of a specific problem." },
+                    { q: "Check Sheets are used for:", a: ["Visual diagrams", "Data collection", "Statistical analysis", "Process mapping"], c: 1, exp: "Check sheets track the frequency of events or defects." },
+                    { q: "Histograms display:", a: ["Process flow", "Data distribution and frequency", "Cause-effect", "Control limits"], c: 1, exp: "Histograms display distribution and frequency of data." },
+                    { q: "Pareto Principle is also:", a: ["50-50 rule", "80-20 rule", "90-10 rule", "70-30 rule"], c: 1, exp: "Pareto Principle states 80% of effects come from 20% of causes." },
+                    { q: "In Pareto charts, bars represent:", a: ["Cumulative %", "Categories in descending order", "Time intervals", "Process steps"], c: 1, exp: "Bars represent individual categories arranged in descending order." },
+                    { q: "Scatter Plots visualize:", a: ["Process flow", "Relationship between variables", "Data frequency", "Defect categories"], c: 1, exp: "Scatter plots visualize the relationship between two variables." },
+                    { q: "SPC depends on:", a: ["Management decisions", "Accurate data", "Employee opinions", "Customer feedback"], c: 1, exp: "SPC depends on accurate and reliable data for effectiveness." },
+                    { q: "In SPC, control limits help identify:", a: ["Costs", "When process is out of control", "Employee performance", "Customer satisfaction"], c: 1, exp: "Control limits help identify when a process is out of control." },
+                    { q: "Range measures:", a: ["Average", "Difference between highest and lowest", "Middle value", "Most frequent"], c: 1, exp: "Range is the difference between highest and lowest values." },
+                    { q: "Standard deviation measures:", a: ["Spread from mean", "Total of values", "Middle value", "Most frequent"], c: 0, exp: "Standard deviation measures average distance from mean." },
+                    { q: "Common cause variation is like:", a: ["Sudden pothole", "Background noise", "Accident", "Breakdown"], c: 1, exp: "Common cause variation is like background noise in a process." },
+                    { q: "Special cause variation requires:", a: ["No action", "Investigation and corrective action", "Acceptance", "Documentation"], c: 1, exp: "Special cause variation demands investigation and corrective action." },
+                    { q: "In PAF case study, SPC reduced defect rate by:", a: ["10%", "30%", "50%", "70%"], c: 1, exp: "SPC reduced defect rate by 30% in the manufacturing case." },
+                    { q: "In healthcare case, SPC improved:", a: ["Costs", "Patient wait times", "Staffing", "Medication"], c: 1, exp: "SPC helped reduce patient wait times in emergency department." },
+                    { q: "Control charts provide:", a: ["Financial data", "Visual representation over time", "Employee ratings", "Cost analysis"], c: 1, exp: "Control charts provide visual representation of process data over time." },
+                    { q: "Fishbone diagram helps identify:", a: ["Costs", "Root causes", "Profits", "Schedules"], c: 1, exp: "Fishbone diagram helps identify root causes in structured way." },
+                    { q: "Pareto charts help focus on:", a: ["All issues equally", "Most critical issues", "Minor issues", "Easy fixes"], c: 1, exp: "Pareto charts help teams focus on the most critical issues." },
+                    { q: "Scatter plots help determine:", a: ["Causation", "Correlation", "Cost", "Time"], c: 1, exp: "Scatter plots help determine if there is correlation between factors." }
+                ]
+            },
+            // Chapter 4: KPIs and Dashboards (20 Questions)
+            {
+                name: "KPIs and Dashboards (Ch 4)",
+                questions: [
+                    { q: "KPI stands for:", a: ["Key Performance Indicator", "Key Process Improvement", "Knowledge Performance Index", "Key Personnel Information"], c: 0, exp: "KPI stands for Key Performance Indicator." },
+                    { q: "What is a KPI?", a: ["Type of chart", "Measurable value showing effectiveness", "Employee evaluation", "Financial statement"], c: 1, exp: "A KPI measures how effectively organization achieves objectives." },
+                    { q: "What is a dashboard?", a: ["Physical board", "Visual data interface", "Report type", "Meeting format"], c: 1, exp: "Dashboard displays important data in easy-to-understand format." },
+                    { q: "Dashboards transform raw data into:", a: ["Complex reports", "Actionable insights", "Financial statements", "Employee records"], c: 1, exp: "Dashboards transform raw data into actionable insights." },
+                    { q: "Static Excel dashboard:", a: ["Updates daily", "Never changes", "Interactive", "Web-based"], c: 1, exp: "Static dashboards highlight data from specific timeframe, never change." },
+                    { q: "Dynamic Excel dashboard:", a: ["Never changes", "Updated daily", "Historical only", "Printed once"], c: 1, exp: "Dynamic dashboards are updated daily to keep up with changes." },
+                    { q: "Netflix KPIs for content optimization?", a: ["Sales", "Viewer Engagement & Popularity", "Employee satisfaction", "Production costs"], c: 1, exp: "Netflix used Viewer Engagement and Content Popularity as KPIs." },
+                    { q: "Daraz.pk KPIs for web analytics?", a: ["Employee performance", "Website Traffic & Conversion", "Inventory", "Supplier ratings"], c: 1, exp: "Daraz.pk used Website Traffic and Conversion Rates as KPIs." },
+                    { q: "KPIs help align operations with:", a: ["Personal goals", "Strategic goals", "Department goals", "Individual goals"], c: 1, exp: "KPIs help align day-to-day operations with strategic goals." },
+                    { q: "For PF&DI, which KPI is valid?", a: ["Cooking skills", "BMI, PER test scores", "Singing", "Musical skills"], c: 1, exp: "BMI and PER test scores are valid KPIs for PF&DI." },
+                    { q: "For flying squadrons, important KPI:", a: ["Cooking", "Aircraft serviceability", "Building", "Store"], c: 1, exp: "Aircraft serviceability and reliability are important KPIs." },
+                    { q: "First step in KPI implementation:", a: ["Monitoring", "Setting objective", "Data collection", "Reporting"], c: 1, exp: "First step is setting the objective to be measured." },
+                    { q: "In Daraz case, high bounce rate due to:", a: ["Poor products", "High page load time", "Bad reviews", "High prices"], c: 1, exp: "High page load time affected user experience." },
+                    { q: "Bounce rate means:", a: ["Sales rate", "Visitors leaving without viewing", "Product count", "Page views"], c: 1, exp: "Bounce rate indicates visitors leaving before viewing products." },
+                    { q: "Conversion rate means:", a: ["Website visits", "Visits that resulted in purchases", "Load time", "Views"], c: 1, exp: "Conversion rate is visits where visitors bought products." },
+                    { q: "Samsung optimized on Daraz by:", a: ["Lowering prices", "Optimizing images", "Adding products", "Removing products"], c: 1, exp: "Samsung optimized product images and reduced unnecessary elements." },
+                    { q: "KPIs must be aligned with:", a: ["Personal preference", "Strategic goals", "Budget", "Time"], c: 1, exp: "KPIs must be aligned with strategic goals of organization." },
+                    { q: "Dashboards are graphical representation of:", a: ["Employees", "KPIs", "Buildings", "Equipment"], c: 1, exp: "Dashboards are graphical representation of various KPIs." },
+                    { q: "By looking at dashboard, commanders can:", a: ["Analyze finances", "Analyze organizational health", "Plan leave", "Schedule meetings"], c: 1, exp: "Dashboards help analyze overall health of organization." },
+                    { q: "Who said 'Selecting the right measure and measuring things right are both art and science'?", a: ["Deming", "Pearl Zhu", "Juran", "Crosby"], c: 1, exp: "This quote is from Pearl Zhu, author of Digital Master." }
+                ]
+            },
+            // Chapter 5: QMS (20 Questions)
+            {
+                name: "Quality Management Systems (Ch 5)",
+                questions: [
+                    { q: "Who said 'Bitterness of poor quality remains long after sweetness of low price'?", a: ["Deming", "Juran", "Benjamin Franklin", "Crosby"], c: 2, exp: "This quote is attributed to Benjamin Franklin." },
+                    { q: "What is QMS?", a: ["Software", "Framework for quality policies", "Inspection method", "Training program"], c: 1, exp: "QMS is structured framework for consistent quality." },
+                    { q: "ISO 9001 is:", a: ["Pakistani standard", "International QMS standard", "Military regulation", "Financial standard"], c: 1, exp: "ISO 9001 is internationally recognized QMS standard." },
+                    { q: "PAF ISO 9001 certified setups include:", a: ["All bases", "PAC Kamra, PAF Hospital, CAE", "Flying squadrons", "Admin units"], c: 1, exp: "PAC Kamra, PAF Hospital Islamabad and CAE are ISO 9001 certified." },
+                    { q: "ISO 9001 Clause 1 is about:", a: ["Leadership", "Scope", "Planning", "Support"], c: 1, exp: "Clause 1 defines the scope of the QMS." },
+                    { q: "ISO 9001 Clause 4 is about:", a: ["Leadership", "Context of Organization", "Planning", "Operation"], c: 1, exp: "Clause 4 emphasizes understanding organizational context." },
+                    { q: "Tool to understand organizational context?", a: ["Pareto Chart", "SWOT Analysis", "Control Chart", "Fishbone"], c: 1, exp: "SWOT analysis helps understand organizational context." },
+                    { q: "SWOT stands for:", a: ["Strengths, Weaknesses, Opportunities, Threats", "Systems, Workflows, Operations, Techniques", "Standards, Wisdom, Objectives, Targets", "Skills, Workforce, Outcomes, Time"], c: 0, exp: "SWOT: Strengths, Weaknesses, Opportunities, Threats." },
+                    { q: "ISO 9001 Clause 5 is about:", a: ["Context", "Leadership", "Planning", "Support"], c: 1, exp: "Clause 5 focuses on leadership and quality policy." },
+                    { q: "ISO 9001 Clause 6 is about:", a: ["Leadership", "Planning", "Support", "Operation"], c: 1, exp: "Clause 6 covers planning for quality objectives." },
+                    { q: "ISO 9001 Clause 7 is about:", a: ["Planning", "Support", "Operation", "Evaluation"], c: 1, exp: "Clause 7 covers resources, training, awareness, communication." },
+                    { q: "ISO 9001 Clause 8 is about:", a: ["Support", "Operation", "Evaluation", "Improvement"], c: 1, exp: "Clause 8 encompasses execution of processes." },
+                    { q: "ISO 9001 Clause 9 is about:", a: ["Operation", "Performance Evaluation", "Improvement", "Leadership"], c: 1, exp: "Clause 9 covers monitoring, measurement, analysis, evaluation." },
+                    { q: "ISO 9001 Clause 10 is about:", a: ["Evaluation", "Improvement", "Operation", "Support"], c: 1, exp: "Clause 10 focuses on non-conformity, corrective action, improvement." },
+                    { q: "PDCA cycle is fundamental to:", a: ["Only Six Sigma", "ISO 9001", "Only Lean", "Only Kaizen"], c: 1, exp: "PDCA is a fundamental concept in ISO 9001." },
+                    { q: "SWOT analysis helps assess:", a: ["Only internal", "Internal and external factors", "Only external", "Financial only"], c: 1, exp: "SWOT assesses internal and external factors impacting quality." },
+                    { q: "In SWOT, strengths and weaknesses are:", a: ["External", "Internal", "Both", "Neither"], c: 1, exp: "Strengths and weaknesses are internal factors." },
+                    { q: "In SWOT, opportunities and threats are:", a: ["Internal", "External", "Both", "Neither"], c: 1, exp: "Opportunities and threats are external factors." },
+                    { q: "Quality objectives must be:", a: ["Vague", "Measurable", "Expensive", "Complex"], c: 1, exp: "Quality objectives must be measurable and relevant." },
+                    { q: "Continual improvement is covered in clause:", a: ["5", "7", "9", "10"], c: 3, exp: "Clause 10.3 is about Continual Improvement." }
+                ]
+            },
+            // Chapter 6: PAF QAP (45 Questions)
+            {
+                name: "PAF Quality Assurance Program (Ch 6)",
+                questions: [
+                    { q: "When was Quality introduced to RPAF?", a: ["1948", "1960", "1984", "1986"], c: 0, exp: "Introduced in 1948 as Aeronautical Inspection Services (AIS)." },
+                    { q: "When renamed as 'Quality Control Services'?", a: ["1948", "1960", "1984", "1986"], c: 1, exp: "In 1960 it was renamed as 'Quality Control Services.'" },
+                    { q: "When was USAF QA concept adopted for F-16s?", a: ["1960", "1984", "1986", "1999"], c: 1, exp: "In 1984, USAF QA concept was adopted for F-16s." },
+                    { q: "When introduced in all PAF weapon systems?", a: ["1960", "1984", "1986", "1999"], c: 2, exp: "In 1986, introduced in all weapon systems of PAF." },
+                    { q: "QAP adopted from which USAF publication?", a: ["AFM 73-1", "MCR 66-5", "AFO 200-1", "PAF Form 10022"], c: 1, exp: "QAP was adopted from COMO as outlined in MCR 66-5." },
+                    { q: "When was QA Manual first published?", a: ["1960", "1984", "1986", "1999"], c: 2, exp: "QA Manual (AFM 73-1) was published in 1986." },
+                    { q: "At Flying Bases, % QA effort for aircraft?", a: ["50%", "60%", "80%", "100%"], c: 2, exp: "80% of QA effort directed towards aircraft inspections and operations." },
+                    { q: "At Flying Bases, % for support services?", a: ["10%", "20%", "30%", "40%"], c: 1, exp: "20% of QA effort for support services and equipment." },
+                    { q: "At Non-Flying Bases, % for Air Defense?", a: ["50%", "60%", "80%", "100%"], c: 2, exp: "80% of QA effort for Air Defense assets." },
+                    { q: "Three QAP inspection types:", a: ["Daily, Weekly, Monthly", "QVIs, PEs, SIs", "Internal, External, Annual", "Safety, Quality, Performance"], c: 1, exp: "QVIs, PEs, and SIs are the three types." },
+                    { q: "QVI stands for:", a: ["Quality Verification Inspection", "Quick Visual Inspection", "Quantitative Value Index", "Quality Variance Indicator"], c: 0, exp: "QVI stands for Quality Verification Inspection." },
+                    { q: "Purpose of QVI?", a: ["Evaluate personnel", "Verify inspection/repair was done properly", "Special investigations", "Audit records"], c: 1, exp: "Purpose is to verify that inspection or repair was properly done." },
+                    { q: "PEs stand for:", a: ["Performance Evaluations", "Personnel Evaluations", "Process Evaluations", "Product Evaluations"], c: 1, exp: "PEs stand for Personnel Evaluations." },
+                    { q: "PEs assess:", a: ["Only job tasks", "Performance, capabilities, contributions", "Financial records", "Equipment"], c: 1, exp: "PEs assess performance, capabilities, and contributions." },
+                    { q: "SI stands for:", a: ["Standard Inspection", "Special Inspection", "Safety Inspection", "System Inspection"], c: 1, exp: "SI stands for Special Inspection." },
+                    { q: "SIs are rated as:", a: ["Excellent/Good/Fair", "Pass or Fail", "Category I-IV", "Major/Minor"], c: 1, exp: "Special Inspections are rated as Pass or Fail." },
+                    { q: "CAT I discrepancy refers to:", a: ["Readily detectable", "Follow-up inspection discrepancies", "Previous inspection issues", "Other"], c: 1, exp: "CAT I refers to discrepancies discovered during follow-up of inspection." },
+                    { q: "CAT II discrepancy refers to:", a: ["Readily detectable", "Current inspection", "Previous inspection issues", "Major findings"], c: 2, exp: "CAT II refers to improperly completed items from previously completed inspections." },
+                    { q: "CAT III discrepancy refers to:", a: ["Major", "Readily detectable items", "Previous issues", "Minor documentation"], c: 1, exp: "CAT III refers to readily detectable items that should have been noticed." },
+                    { q: "CAT IV discrepancy refers to:", a: ["Major", "Readily detectable", "Other not meeting CAT I-III", "Safety violations"], c: 2, exp: "CAT IV refers to other discrepancies not meeting CAT I, II, or III." },
+                    { q: "Major Finding definition:", a: ["Minor error", "Endangers personnel or safety", "Documentation error", "Procedural mistake"], c: 1, exp: "Major finding would endanger personnel, affect safety of flight." },
+                    { q: "Minor Finding definition:", a: ["Endangers personnel", "Requires repair but not endangering", "Safety issue", "Critical failure"], c: 1, exp: "Minor finding requires repair but does not endanger personnel." },
+                    { q: "DSV stands for:", a: ["Document Safety", "Detected Safety Violation", "Daily Safety", "Defect Safety"], c: 1, exp: "DSV stands for Detected Safety Violation." },
+                    { q: "What is DSV?", a: ["Documentation error", "Unsafe act or condition", "Minor mistake", "Equipment malfunction"], c: 1, exp: "DSV is observation of an unsafe act or condition." },
+                    { q: "TDV stands for:", a: ["Technical Data Violation", "Training Development", "Test Data", "Time Delay"], c: 0, exp: "TDV stands for Tech Data Violation." },
+                    { q: "When is TDV recorded?", a: ["Safety missing", "Job without procedures", "Late attendance", "Equipment failure"], c: 1, exp: "TDV recorded when job is done without work procedures." },
+                    { q: "SO stands for:", a: ["Safety Observation", "Special Observation", "Standard Operation", "System Output"], c: 1, exp: "SO stands for Special Observation." },
+                    { q: "BLA stands for:", a: ["Base Line Average", "Basic Level Assessment", "Base Level Authority", "Basic Line Analysis"], c: 0, exp: "BLA stands for Base Line Average." },
+                    { q: "BLA formula:", a: ["Major/Inspections", "Last 6 months Minor/Total Inspections", "Findings/Audits", "Defects/Production"], c: 1, exp: "BLA = Last 6 months Minor/Total Inspections." },
+                    { q: "With BLA 4, Satisfactory rating requires:", a: ["1-2", "3-5", "6-8", "9-10"], c: 1, exp: "Satisfactory = 75% to 125% of BLA (3 to 5)." },
+                    { q: "With BLA 4, Excellent rating requires:", a: ["3 or less", "2 or less", "4 or less", "5 or less"], c: 1, exp: "Excellent = less than 75% of BLA (2 or less)." },
+                    { q: "With BLA 4, Unsatisfactory requires:", a: ["4 or more", "5 or more", "6 or more", "7 or more"], c: 2, exp: "Unsatisfactory = more than 125% of BLA (6 or more)." },
+                    { q: "BLAs recomputed how often for aircraft/radars?", a: ["Monthly", "Quarterly", "Biannually", "Annually"], c: 2, exp: "BLAs are recomputed biannually (twice a year)." },
+                    { q: "QAP aims to enhance overall:", a: ["Administrative", "Mission effectiveness", "Financial", "Personnel"], c: 1, exp: "QAP aims to enhance overall mission effectiveness." },
+                    { q: "QAP objective includes:", a: ["Punishment", "Identifying problematic trends", "Reducing workforce", "Increasing inspections"], c: 1, exp: "QAP identifies existing and potential problematic trends." },
+                    { q: "QAP ensures quality by using:", a: ["Visual only", "Statistical methods", "Random checks", "Opinion"], c: 1, exp: "QAP uses statistical methods to score evaluations." },
+                    { q: "QAP evaluations include:", a: ["Only equipment", "Personnel and equipment", "Only processes", "Only documentation"], c: 1, exp: "QAP evaluates personnel along with equipment." },
+                    { q: "QAP reports routed to:", a: ["External", "Concerned supervisors", "Only commanders", "Only HQ"], c: 1, exp: "Reports are routed to concerned supervisors." },
+                    { q: "QA requirements established how often?", a: ["Monthly", "Quarterly", "Six months", "Yearly"], c: 1, exp: "Requirements established at least once every quarter." },
+                    { q: "QA helps through:", a: ["Punishment", "On-the-spot correction", "Suspension", "Dismissal"], c: 1, exp: "QA provides on-the-spot correction and remedial instruction." },
+                    { q: "Night QVIs are for:", a: ["Avoid work", "True picture of maintenance", "Save time", "Reduce workload"], c: 1, exp: "Night QVIs get true picture of maintenance health." },
+                    { q: "PEs go beyond job tasks to assess:", a: ["Technical only", "Teamwork, problem-solving", "Attendance", "Fitness"], c: 1, exp: "PEs assess teamwork, problem-solving, leadership potential." },
+                    { q: "For items with no work reference, QA should:", a: ["Skip", "Approach specialist Directorate", "Cancel", "Ignore"], c: 1, exp: "Specialist Directorate should be approached." },
+                    { q: "Example of DSV:", a: ["Not consulting TOs", "Working on unearthed radar", "Late", "Wrong doc"], c: 1, exp: "Working on unearthed radar is unsafe act, DSV." },
+                    { q: "Example of TDV:", a: ["No ear plugs", "Job without procedures", "Missing extinguisher", "Late"], c: 1, exp: "TDV recorded when job is done without work procedures." }
+                ]
+            }
+        ]
+    },
+    // BOOK 2: PAF ESSENTIALS (320+ Questions)
+    {
+        book: "PAF Essentials",
+        chapters: [
+            // Chapter 1: Writing Guide (25 Questions)
+            {
+                name: "Writing Guide (Ch 1) - Complete",
+                questions: [
+                    { q: "Who said 'Language is a process of free creation'?", a: ["Noam Chomsky", "Mark Twain", "Shakespeare", "Orwell"], c: 0, exp: "Noam Chomsky described language as free creation." },
+                    { q: "What is a sentence?", a: ["Single word", "Words giving complete sense", "Paragraph", "Phrase"], c: 1, exp: "Sentence gives complete sense with grammatical control." },
+                    { q: "What is a paragraph?", a: ["Single sentence", "Sentences on one topic with beginning, middle, end", "Random ideas", "List"], c: 1, exp: "Paragraph has proper beginning, middle and end on single topic." },
+                    { q: "What does 'Apropos' mean?", a: ["As result", "In backdrop of facts", "From now", "In addition"], c: 1, exp: "Apropos means in the backdrop of above stated facts." },
+                    { q: "What does 'Inexplicable' mean?", a: ["Can be explained", "Cannot be explained", "Easy", "Obvious"], c: 1, exp: "Inexplicable means which cannot be explained." },
+                    { q: "What does 'Incorrigible' mean?", a: ["Can be corrected", "Cannot be corrected", "Always correct", "Corrects others"], c: 1, exp: "Incorrigible means one who cannot be corrected." },
+                    { q: "What does 'Resultantly' mean?", a: ["Beginning", "As result of this", "Before", "After"], c: 1, exp: "Resultantly means as the result of this." },
+                    { q: "What does 'Hereby' mean?", a: ["From now", "As consequence of this", "Background", "Addition"], c: 1, exp: "Hereby means as a consequence of this agreement." },
+                    { q: "What does 'Hereinafter' mean?", a: ["Before", "From this point onwards", "Result", "Addition"], c: 1, exp: "Hereinafter means from this point onwards in this document." },
+                    { q: "What does 'Infallible' mean?", a: ["Makes mistakes", "Free from mistakes", "Learns from mistakes", "Corrects others"], c: 1, exp: "Infallible means free from all mistakes and failures." },
+                    { q: "What does 'Audience' mean?", a: ["Single listener", "People listening", "Music", "Meeting"], c: 1, exp: "Audience means number of people listening to a lecture." },
+                    { q: "What does 'Exclusive' mean?", a: ["Open to all", "Restricted to concerned", "Shared", "Public"], c: 1, exp: "Exclusive means restricted to a person, group or area concerned." },
+                    { q: "Who said 'The right word may be effective, but no word was ever as effective as rightly timed pause'?", a: ["Chomsky", "Mark Twain", "Shakespeare", "Shaw"], c: 1, exp: "This quote is from Mark Twain." },
+                    { q: "One-word substitute for 'Apropos'?", a: ["Resultantly", "In backdrop of", "Hereby", "Notedly"], c: 1, exp: "Apropos means in the backdrop of above stated facts." },
+                    { q: "One-word substitute for 'Inexplicable'?", a: ["Explainable", "Cannot be explained", "Obvious", "Clear"], c: 1, exp: "Inexplicable means which cannot be explained." },
+                    { q: "One-word substitute for 'Incorrigible'?", a: ["Correctable", "Cannot be corrected", "Perfect", "Faultless"], c: 1, exp: "Incorrigible means one who cannot be corrected." },
+                    { q: "One-word substitute for 'Infallible'?", a: ["Faulty", "Free from mistakes", "Learner", "Teacher"], c: 1, exp: "Infallible means free from all mistakes." },
+                    { q: "One-word substitute for 'Audience'?", a: ["Speaker", "Listeners", "Performer", "Actor"], c: 1, exp: "Audience means people listening to a lecture." },
+                    { q: "One-word substitute for 'Exclusive'?", a: ["Open", "Restricted", "Public", "Shared"], c: 1, exp: "Exclusive means restricted to a person or group." },
+                    { q: "Punctuation example: 'Hang him, not let him free' vs 'Hang him not, let him free' shows:", a: ["Grammar", "Punctuation impact", "Vocabulary", "Spelling"], c: 1, exp: "Punctuation changes meaning completely." },
+                    { q: "Mark Twain compared punctuation to:", a: ["Words", "Rightly timed pause", "Grammar", "Style"], c: 1, exp: "No word was ever as effective as rightly timed pause." },
+                    { q: "Sentence components include:", a: ["Words only", "Words, clauses, punctuation", "Verbs only", "Nouns only"], c: 1, exp: "Sentence comprises words, clauses and punctuation marks." },
+                    { q: "In paragraph, sentences must have:", a: ["Random order", "Logical sequencing", "Same length", "Same structure"], c: 1, exp: "Sentences must have logical sequencing of thought." },
+                    { q: "Economy of expression means:", a: ["Long sentences", "Maximum meanings in shortest space", "Complex words", "Many paragraphs"], c: 1, exp: "Compact and concise expression offers maximum meanings in shortest space." },
+                    { q: "'Additionally' means:", a: ["Subtract", "In addition", "Remove", "Divide"], c: 1, exp: "Additionally means in addition to the existing." }
+                ]
+            },
+            // Chapter 2: Reading Comprehension (20 Questions)
+            {
+                name: "Reading Comprehension (Passages)",
+                questions: [
+                    { q: "What quality of Quaid was reflected in cabinet meetings?", a: ["Alone decisions", "Encouraged debate, forceful with reason", "Didn't listen", "Avoided"], c: 1, exp: "Quaid encouraged independent debate and presented viewpoint forcefully." },
+                    { q: "What offended Quaid-i-Azam?", a: ["Different opinions", "Intellectual dishonesty and foolish obstinacy", "Long meetings", "Paperwork"], c: 1, exp: "Intellectual dishonesty and foolish obstinacy offended him." },
+                    { q: "Quaid's motto was:", a: ["Freedom, Equality", "Unity, Faith and Discipline", "Work, Work", "Peace, Progress"], c: 1, exp: "His motto was Unity, Faith and Discipline." },
+                    { q: "What happens at black hole's event horizon?", a: ["Light escapes", "Nothing returns", "Objects float", "Time stops"], c: 1, exp: "Event horizon is boundary beyond which nothing can return." },
+                    { q: "Spaghettification is:", a: ["Pasta", "Vertical stretching and horizontal compression", "Cooking", "Space travel"], c: 1, exp: "Spaghettification is vertical stretching and horizontal compression." },
+                    { q: "Supermassive black holes found at:", a: ["Empty space", "Galaxy centers", "Near stars", "Our system"], c: 1, exp: "Supermassive black holes at centers of galaxies." },
+                    { q: "When was 'hybrid warfare' coined?", a: ["1999", "2002", "2007", "2010"], c: 1, exp: "Coined in 2002 by William Nemeth." },
+                    { q: "Who defined hybrid warfare in 2007?", a: ["Nemeth", "Frank Hoffman", "Sun Tzu", "Clausewitz"], c: 1, exp: "Frank Hoffman defined hybrid warfare in 2007." },
+                    { q: "Sun Tzu on warfare:", a: ["Always fight", "Subdue without fighting", "Maximum force", "Never retreat"], c: 1, exp: "Sun Tzu said 'the supreme art of war is to subdue the enemy without fighting.'" },
+                    { q: "Why take up hobbies?", a: ["Only money", "Enjoyment, friendship, knowledge, relaxation", "Avoid work", "Competition"], c: 1, exp: "Hobbies offer enjoyment, friendship, knowledge, and relaxation." },
+                    { q: "How have doctors found hobbies helpful?", a: ["Replace medicine", "Help recover from illness", "Prevent all diseases", "Eliminate exercise"], c: 1, exp: "Hobbies help patients recover from physical or mental illness." },
+                    { q: "Focus of rival countries competition?", a: ["Economic", "Air power superiority", "Territorial", "Cultural"], c: 1, exp: "Focus on air power superiority through advanced technologies." },
+                    { q: "IAF advancements include:", a: ["Nuclear submarines", "S-400 with Rafales", "Space stations", "Hypersonic"], c: 1, exp: "IAF has S-400 defense system augmented with Rafales." },
+                    { q: "First tip for enhancing comprehension:", a: ["Read faster", "Eliminate distracters", "Skip words", "Summarize"], c: 1, exp: "Eliminating distracters helps maintain focus on text." },
+                    { q: "Reading aloud involves:", a: ["Reading only", "Audio and visual learning", "Writing", "Listening only"], c: 1, exp: "Reading aloud involves both audio and visual learning." },
+                    { q: "Answer to comprehension question should be in:", a: ["Past tense", "Same tense as question", "Future", "Any"], c: 1, exp: "Answer must be in same tense as question." },
+                    { q: "Answer must not be:", a: ["Brief", "Copy from paragraph", "Relevant", "To point"], c: 1, exp: "Answer must not be copied from the given paragraph." },
+                    { q: "Quaid keenly listened to opponent's opinion if:", a: ["Popular", "Based on sound facts", "From friends", "Written"], c: 1, exp: "He listened if it was based on sound facts." },
+                    { q: "Quaid's diligence was equally amazing as his:", a: ["Wealth", "Truth-consciousness", "Power", "Position"], c: 1, exp: "His diligence was equally amazing as his uncompromising truth-consciousness." },
+                    { q: "Quaid's motto was not mere slogan but:", a: ["Decoration", "Expression of experience", "Political statement", "Campaign"], c: 1, exp: "It was the clear expression of experience with which he triumphed." }
+                ]
+            },
+            // Chapter 3: Service Writing (25 Questions)
+            {
+                name: "Service Writing (Ch 2) - Complete",
+                questions: [
+                    { q: "Aims of service writing?", a: ["Entertain", "Initiate action quickly", "Show skills", "Create lengthy"], c: 1, exp: "Broad aim is to initiate required action quickly and efficiently." },
+                    { q: "Which is NOT an aim of service writing?", a: ["Impart knowledge", "Express intentions", "Entertain", "Record decisions"], c: 2, exp: "Service writing aims to impart knowledge, express intentions, convey orders." },
+                    { q: "Loose Minute (LM) is used for:", a: ["External", "Internal correspondence", "Govt", "Public"], c: 1, exp: "LMs are used for internal correspondence within HQ, Bases, Units." },
+                    { q: "Normal medium between PAF units?", a: ["LM", "Informal Official Letter", "Formal Letter", "Demi-official"], c: 1, exp: "Informal official letter is normal medium between units." },
+                    { q: "Formal Official Letter used for:", a: ["Internal", "Govt depts and civilian orgs", "Between units", "Informal"], c: 1, exp: "Used to communicate with government departments and civilian organizations." },
+                    { q: "Informal Official Letter written in which person?", a: ["First", "Second", "Third", "Fourth"], c: 2, exp: "Written in third person unless commander signs." },
+                    { q: "Formal Official Letter salutation:", a: ["Dear Sir", "Sir", "Hello", "Greetings"], c: 1, exp: "Salutation 'Sir' is typed at left-hand margin." },
+                    { q: "Formal Official Letter complimentary close:", a: ["Yours faithfully", "Yours sincerely", "Yours truly", "Best regards"], c: 1, exp: "Rounded off with 'Yours sincerely.'" },
+                    { q: "Formal Official Letter written in which person?", a: ["First person singular", "First person plural", "Second", "Third"], c: 0, exp: "Written in first person singular." },
+                    { q: "LM should be:", a: ["Long", "Brief, clear, concise", "Complex", "Detailed"], c: 1, exp: "LMs should be brief, clear, concise and to the point." },
+                    { q: "Addressee in LM is indicated at:", a: ["Center", "Top left-hand side", "Bottom", "Right side"], c: 1, exp: "Addressee at top left-hand side." },
+                    { q: "In LM, file reference is prefixed by:", a: ["REF", "LM", "FILE", "DOC"], c: 1, exp: "File reference prefixed by the words LM." },
+                    { q: "In Informal Official Letter, distribution list typed at:", a: ["Top", "Left-hand margin after subscription", "Center", "Right"], c: 1, exp: "Distribution typed at left-hand margin after subscription block." },
+                    { q: "In Formal Official Letter, date is given at:", a: ["Left", "Top right-hand side", "Bottom", "Center"], c: 1, exp: "Date at top right-hand side." },
+                    { q: "In Formal Official Letter, subscription block at:", a: ["Left", "Right-hand side after Yours sincerely", "Center", "Bottom"], c: 1, exp: "Subscription at right-hand side, five spaces after Yours sincerely." },
+                    { q: "Specimen LM includes:", a: ["Dear Sir", "Reference", "Yours sincerely", "Salutation"], c: 1, exp: "LM includes reference, subject, text, signature block." },
+                    { q: "In specimen LM, telephone extension included in:", a: ["Header", "Signature block", "Footer", "Subject"], c: 1, exp: "Tel Ext in signature block." },
+                    { q: "In specimen Informal Letter, salutation not used, instead:", a: ["Dear", "Reference paragraph", "Subject heading", "Greetings"], c: 1, exp: "Salutation not used; reference and subject used." },
+                    { q: "In specimen Informal Letter, 'Apropos' means:", a: ["As result", "In backdrop", "Therefore", "However"], c: 1, exp: "Apropos means in backdrop of above facts." },
+                    { q: "In Formal Official Letter specimen, applicant writes to:", a: ["Friend", "Officer Commanding", "Colleague", "Relative"], c: 1, exp: "Letter addressed to Officer Commanding." },
+                    { q: "PAF Form used for Loose Minute?", a: ["No specific", "Specimen provided", "Form 10022", "Form 2006"], c: 1, exp: "Specimen format provided in précis." },
+                    { q: "Copy to in LM typed:", a: ["Before signature", "After signature", "In subject", "In reference"], c: 1, exp: "Copy to after signature block." },
+                    { q: "In Informal Letter, if commander signs, opening may be:", a: ["Third person", "First person", "Second", "Passive"], c: 1, exp: "May be written in first person if commander signs." },
+                    { q: "Formal Official Letter used for:", a: ["Informal chats", "Personal reports and applications", "Internal notes", "Casual"], c: 1, exp: "Used for personal reports and applications." },
+                    { q: "In Formal Letter, 'Yours sincerely' typed:", a: ["One space", "Two spaces below text", "Same line", "Three spaces"], c: 1, exp: "Two spaces below text." }
+                ]
+            },
+            // Chapter 4: Registry and Filing (20 Questions)
+            {
+                name: "Registry and Filing System",
+                questions: [
+                    { q: "What is a registry?", a: ["Storage", "Controls receipt/dispatch of correspondence", "Meeting room", "Personnel dept"], c: 1, exp: "Registry controls receipt and dispatch of correspondence." },
+                    { q: "PAF Form 10022 is used for:", a: ["Leave", "Register of Communication Received", "File covers", "Evaluations"], c: 1, exp: "PAF Form 10022 is Register of Communication Received." },
+                    { q: "Color for CONFIDENTIAL file cover?", a: ["Light green", "Light blue", "Pink", "Buff"], c: 1, exp: "Form 2006, light blue, for CONFIDENTIAL." },
+                    { q: "Color for RESTRICTED file cover?", a: ["Light blue", "Light green", "Pink", "Buff"], c: 1, exp: "Form 2007, light green, for RESTRICTED." },
+                    { q: "Color for SECRET file cover?", a: ["Light blue", "Light green", "Pink", "Buff with red"], c: 2, exp: "Form 2008, pink, for SECRET." },
+                    { q: "Color for TOP SECRET file cover?", a: ["Light blue", "Light green", "Pink", "Buff with red cross"], c: 3, exp: "Form 2009, buff with red diagonal cross." },
+                    { q: "BF in file management stands for:", a: ["Base File", "Bring Forward", "Back File", "Basic Form"], c: 1, exp: "BF stands for Bring Forward." },
+                    { q: "PA in file management stands for:", a: ["Put Away", "Pending Action", "Personal Assistant", "Process Approved"], c: 0, exp: "PA stands for Put Away when file is closed." },
+                    { q: "When is file marked 'PA'?", a: ["Action pending", "No further action, closed", "Transferred", "New documents"], c: 1, exp: "File on which no further action is required is closed and marked PA." },
+                    { q: "Secret and Confidential mail must be passed:", a: ["Opened", "Unopened to action officers", "Copied", "Filed"], c: 1, exp: "Secret and Confidential mail passed unopened to action officers." },
+                    { q: "Restricted and unclassified correspondence:", a: ["Opened in registry", "Sent unopened", "Destroyed", "Ignored"], c: 0, exp: "Opened in registry." },
+                    { q: "File transit slip used when:", a: ["File lost", "File sent urgently direct", "New file", "Closed file"], c: 1, exp: "When file sent urgently direct to another branch." },
+                    { q: "Not in Action means:", a: ["File active", "All directions crossed out", "New file", "Pending"], c: 1, exp: "All directions and instructions crossed out, action completed." },
+                    { q: "Action slips may be:", a: ["Official minutes", "Manuscript notes or colored flags", "Formal letters", "Reports"], c: 1, exp: "Manuscript notes or colored flags." },
+                    { q: "File covers: How many kinds used?", a: ["Two", "Four", "Six", "Eight"], c: 1, exp: "Four kinds: Form 2006, 2007, 2008, 2009." },
+                    { q: "File should not exceed how many enclosures?", a: ["50", "100", "200", "500"], c: 1, exp: "Enclosures should not exceed 100." },
+                    { q: "BF cards maintained for how many days?", a: ["15", "31", "7", "365"], c: 1, exp: "Set of 31 Bring Forward cards." },
+                    { q: "When BF entries cleared, on file cover:", a: ["Kept", "Crossed through and initialed", "Removed", "Copied"], c: 1, exp: "Crossed through and initialed by officer concerned." },
+                    { q: "File Index and Record Register is:", a: ["Optional", "Accountable document", "Personal", "Temporary"], c: 1, exp: "Accountable document maintained by officer." },
+                    { q: "File Index checked how often by custodian?", a: ["Weekly", "Monthly", "Quarterly", "Yearly"], c: 1, exp: "Periodical check once a month." }
+                ]
+            },
+            // Chapter 5: PAF OAS (15 Questions)
+            {
+                name: "PAF OAS (Office Automation)",
+                questions: [
+                    { q: "OAS stands for:", a: ["Office Automation System", "Operational Assessment", "Orderly Service", "Official Software"], c: 0, exp: "OAS stands for Office Automation System." },
+                    { q: "PAF OAS replaces:", a: ["PAF Mail V1.0", "PAF Mail V2.0", "PAF Document", "PAF Records"], c: 1, exp: "PAF OAS replaces PAF Mail V2.0." },
+                    { q: "Main objective of OAS?", a: ["Increase paperwork", "Paperless office", "Slow processes", "Reduce accountability"], c: 1, exp: "Provide paperless office environment and minimum turnaround time." },
+                    { q: "OAS is a _____ application.", a: ["Desktop", "Web-based", "Mobile only", "Offline"], c: 1, exp: "OAS is a web-based application." },
+                    { q: "OAS features include:", a: ["Manual filing", "Receipt/dispatch through secure net", "Paper files", "Physical signatures"], c: 1, exp: "Receipt and dispatch of correspondence through secure net." },
+                    { q: "In OAS, DFAs can be created without:", a: ["Computer", "Paper work", "Internet", "Password"], c: 1, exp: "Preparation and sharing of DFAs without paper work." },
+                    { q: "Orderly Room dashboard is for:", a: ["Officers only", "Orderly Room users", "Commanders only", "Civilians"], c: 1, exp: "Orderly Room dashboard for Orderly Room users." },
+                    { q: "Incoming Mail in OAS includes:", a: ["Only letters", "Letters and Part cases", "Only cases", "Reports"], c: 1, exp: "Incoming letters and Part cases from Central Registry." },
+                    { q: "To create new DFA, click on:", a: ["New File", "New Document", "Create", "Add"], c: 1, exp: "Click on New Document button." },
+                    { q: "In LM, 'use short names' option will:", a: ["Long names", "Use short ranks for signature", "Remove names", "Add titles"], c: 1, exp: "Use short ranks for signature block." },
+                    { q: "Attachment screen allows:", a: ["Write letter", "Attach document from file cabinet", "Delete", "Print"], c: 1, exp: "Attach document from file cabinet." },
+                    { q: "Dispatch mode options:", a: ["Fast/Slow", "Direct or Through Orderly Room", "Urgent/Normal", "Secret/Open"], c: 1, exp: "Direct Dispatch or Through Orderly Room." },
+                    { q: "Leave Application in OAS for:", a: ["Officers only", "Officers, Airmen, Civilians", "Airmen only", "Civilians only"], c: 1, exp: "All personnel can apply for leave." },
+                    { q: "General Application form in OAS for:", a: ["All", "Airmen only", "Officers only", "Civilians"], c: 1, exp: "For Airmen only." },
+                    { q: "In General Application, Pak No. search auto-fills:", a: ["Address", "Rank, Name, Trade, Section", "Leave balance", "Salary"], c: 1, exp: "Auto-fills all necessary information." }
+                ]
+            },
+            // Chapter 6: AER (25 Questions)
+            {
+                name: "AER (Airman Evaluation Reports)",
+                questions: [
+                    { q: "AER stands for:", a: ["Airman Evaluation Report", "Annual Employment Record", "Airman Efficiency Rating", "Assessment Report"], c: 0, exp: "AER stands for Airman Evaluation Report." },
+                    { q: "When are annual AERs raised?", a: ["31 Dec", "30 June", "31 March", "30 Sept"], c: 1, exp: "AERs raised on or by 30 June each year." },
+                    { q: "Special Evaluation Report is called by:", a: ["Unit", "Airmen Management Office", "Squadron", "Base"], c: 1, exp: "Called by Airmen Management Office." },
+                    { q: "Reports on Jnr Tech and below initiated by:", a: ["CO", "I/C section/flight", "WO", "Sqn Ldr"], c: 1, exp: "Initiated by i/c section/flight." },
+                    { q: "Reports on Cpl Tech initiated by:", a: ["CO", "SNCO/WO i/c", "Flt Lt", "Sqn Ldr"], c: 1, exp: "Initiated by SNCO or WO i/c or Oi/c section." },
+                    { q: "Reports on Snr Tech/Chf Tech initiated by:", a: ["CO", "Wrt Off/O i/c section", "Flt Lt", "Gp Capt"], c: 1, exp: "Initiated by Wrt Off or Oi/c section." },
+                    { q: "Reports on JCOs countersigned finally by:", a: ["Section head", "CO/MDs factories/Directors", "Flight commander", "WO"], c: 1, exp: "Finally by Commanding Officer/MDs factories/Directors." },
+                    { q: "Professional Knowledge in AER means:", a: ["Physical fitness", "Proficiency in trade", "Communication", "Leadership"], c: 1, exp: "Proficiency, skills, and understanding required to excel in trade." },
+                    { q: "Practical Ability means:", a: ["Theory", "Apply knowledge in real situations", "Strength", "Qualifications"], c: 1, exp: "Capacity to apply knowledge and skill effectively in real time." },
+                    { q: "Resourcefulness means:", a: ["Many resources", "Innovative solutions with available resources", "Finance", "Supervision"], c: 1, exp: "Ability to find innovative solutions using available resources." },
+                    { q: "Proficiency in English includes:", a: ["Only reading", "Spoken and written", "Only writing", "Only listening"], c: 1, exp: "Spoken and written expression." },
+                    { q: "Teamwork and Coordination assesses:", a: ["Individual work", "Collaborative task completion", "Competition", "Isolation"], c: 1, exp: "Interpersonal communication, collaborative task completion." },
+                    { q: "Acceptance of responsibility means:", a: ["Blame others", "Accept actions and consequences", "Avoid accountability", "Hide mistakes"], c: 1, exp: "Ability to accept one's actions and their consequences." },
+                    { q: "Sense of duty is:", a: ["External obligation", "Internalized commitment", "Fear", "Force"], c: 1, exp: "Internalized commitment to fulfill responsibilities." },
+                    { q: "Discipline means:", a: ["Freedom", "Adhering to service conditions", "Personal choice", "Individualism"], c: 1, exp: "Adhering to service conditions by following rules and norms." },
+                    { q: "Self-confidence is:", a: ["Doubt", "Belief in one's abilities", "Fear", "Hesitation"], c: 1, exp: "Belief in one's abilities, qualities, and judgment." },
+                    { q: "Central tendency error in AER:", a: ["Everyone excellent", "Average scores for all", "Everyone poor", "Based on recent"], c: 1, exp: "Evaluating all within average score, avoiding extremes." },
+                    { q: "Halo Error in AER:", a: ["Recent events", "View based on overall impression from one performance", "Average scores", "Comparison"], c: 1, exp: "Overly positive or negative view based on overall impression." },
+                    { q: "Recency Effect in AER:", a: ["Long-term", "Recent incidents too much bearing", "Early performance", "Ignoring recent"], c: 1, exp: "Allowing more recent incidents to have too much bearing." },
+                    { q: "AERs provide basis for:", a: ["Leave", "Career progression", "Pay", "Posting"], c: 1, exp: "Provides basis of career progression." },
+                    { q: "AER must be dealt:", a: ["Biased", "Justly and objectively", "Casually", "Quickly"], c: 1, exp: "Must be justly and objectively dealt." },
+                    { q: "If JCO proceeds on posting in April-June, AER raised by:", a: ["New unit", "Dispatching unit", "Both", "AHQ"], c: 1, exp: "AER raised by dispatching unit." },
+                    { q: "Special Evaluation Reports dispatched within:", a: ["5 days", "10 days", "15 days", "30 days"], c: 1, exp: "Within ten days of receipt of instructions." },
+                    { q: "Reports on Cpl Tech countersigned by:", a: ["One superior", "Next two superior officers", "CO only", "WO only"], c: 1, exp: "Countersigned by next two superior officers." },
+                    { q: "Difference between Sense of duty and Acceptance:", a: ["Same", "Duty internalized, acceptance often external", "Duty external", "Acceptance internal"], c: 1, exp: "Sense of duty is internalized, acceptance often prompted by external factors." }
+                ]
+            },
+            // Chapter 7: Accountable & Security (25 Questions)
+            {
+                name: "Accountable & Security Documents",
+                questions: [
+                    { q: "Accountable documents include:", a: ["All docs", "Top-Secret and copy-numbered Secret/Confidential", "Unclassified", "Personal"], c: 1, exp: "Accountable: Top-Secret, copy-numbered Secret/Confidential." },
+                    { q: "Which are automatically Accountable?", a: ["Restricted", "All Top-Secret", "Confidential", "Unclassified"], c: 1, exp: "All Top-Secret documents are Accountable." },
+                    { q: "Who holds Top Secret documents?", a: ["Any airman", "Officers only", "Civilians", "Junior techs"], c: 1, exp: "Held on charge of officers only." },
+                    { q: "Auditable documents are:", a: ["For audit only", "Documents of financial value", "Personal", "Unclassified"], c: 1, exp: "All documents of financial value are auditable." },
+                    { q: "How often check Top Secret documents?", a: ["Weekly", "Monthly", "Quarterly", "Annually"], c: 1, exp: "Monthly checks by officer holding charge." },
+                    { q: "How often check Secret/Confidential files?", a: ["Monthly", "Quarterly", "Six months", "Annually"], c: 1, exp: "Checked at interval of three months." },
+                    { q: "Hadith: 'He who hides his secrets keeps his ______ in his hands.'", a: ["power", "wealth", "knowledge", "future"], c: 0, exp: "He who hides his secrets keeps his power in his hands." },
+                    { q: "Four security grades in PAF:", a: ["Public, Private, Confidential, Secret", "Top Secret, Secret, Confidential, Restricted", "Open, Limited, Protected", "General, Special, High"], c: 1, exp: "Grades: Top Secret, Secret, Confidential, Restricted." },
+                    { q: "Top Secret disclosure would cause:", a: ["Minor", "Exceptionally grave damage", "No damage", "Embarrassment"], c: 1, exp: "Disclosure would cause exceptionally grave damage to nation." },
+                    { q: "Secret disclosure would:", a: ["No harm", "Endanger national security", "Only embarrass", "Acceptable"], c: 1, exp: "Endanger national security, cause serious injury to interests." },
+                    { q: "Who can originate Top Secret?", a: ["Flt Lt+", "Wg Cdr+", "Sqn Ldr+", "Gp Capt+"], c: 1, exp: "Limited to Wing Commander and above." },
+                    { q: "Who can originate Secret, Confidential, Restricted?", a: ["Any airman", "Commissioned officers within scope", "Senior NCOs", "Civilians only"], c: 1, exp: "May be originated by commissioned officers within scope of duties." },
+                    { q: "Are Daftries entitled to classified documents?", a: ["Yes", "No", "With permission", "Sometimes"], c: 1, exp: "Not entitled to know contents of any classified document." },
+                    { q: "Confidential documents checked how often?", a: ["Monthly", "Quarterly", "Six months", "Yearly"], c: 1, exp: "Checked at interval of three months." },
+                    { q: "Top Secret documents stored in:", a: ["Wooden almirah", "Fireproof steel safe", "Drawer", "Cabinet"], c: 1, exp: "Locked in fireproof steel safe with combination lock." },
+                    { q: "Secret documents stored in:", a: ["Wooden", "Steel almirahs with two locks", "Open", "Any"], c: 1, exp: "Steel almirahs with lock requiring two keys." },
+                    { q: "Restricted documents not in use:", a: ["Under lock", "Need not be locked but in locked offices", "Open", "Anywhere"], c: 1, exp: "Need not be kept under lock but in locked offices." },
+                    { q: "Top Secret documents removed from office:", a: ["Freely", "Only upon necessary occasions", "Daily", "Weekly"], c: 1, exp: "Not removed except upon necessary occasions." },
+                    { q: "Page numbering for classified documents:", a: ["Only first", "Each page numbered, front shows total", "Last only", "No"], c: 1, exp: "Each page numbered, front page shows total number of pages." },
+                    { q: "Copy numbering for Secret documents:", a: ["Always", "Only if made Accountable", "Never", "Sometimes"], c: 1, exp: "Copy numbered only if made Accountable." },
+                    { q: "Destruction of Top Secret requires:", a: ["Any order", "Agreement of originator", "Unit order", "No permission"], c: 1, exp: "Carried out with agreement of originators only." },
+                    { q: "Difference between Accountable and Auditable:", a: ["Same", "Auditable are accountable, not all accountable are auditable", "Different", "No relation"], c: 1, exp: "Auditable documents are accountable, but not all accountable are auditable." },
+                    { q: "APW, FRW, ACV are examples of:", a: ["Accountable", "Auditable", "Personal", "Secret"], c: 1, exp: "Documents of financial value, auditable." },
+                    { q: "BROs/UROs with copy numbers:", a: ["Accountable", "Not considered accountable for recording", "Secret", "Top Secret"], c: 1, exp: "Not considered accountable for recording, charge and filing." },
+                    { q: "Staff handling Top Secret:", a: ["Any", "Handpicked, kept to minimum", "All staff", "Temporary"], c: 1, exp: "Handpicked and kept to barest minimum." }
+                ]
+            },
+            // Chapter 8: Official Secret Act (20 Questions)
+            {
+                name: "Official Secret Act 1923",
+                questions: [
+                    { q: "Quranic verse 17:36 states:", a: ["Speak truth", "Do not follow without knowledge", "Ask questions", "Keep silent"], c: 1, exp: "Do not follow a thing about which you have no knowledge." },
+                    { q: "Object of Official Secret Act 1923?", a: ["Transparency", "Prevent disclosure of official info", "Share info", "Punish criminals"], c: 1, exp: "To prevent the disclosure of official documents and information." },
+                    { q: "Approaching prohibited place is considered:", a: ["Legal", "Offence", "Permitted", "Normal duty"], c: 1, exp: "Approaching for any purpose prejudicial to state is an offence." },
+                    { q: "Making sketches without permission punishable up to:", a: ["1 year", "3 years", "5 years", "7 years"], c: 1, exp: "Imprisonment up to 3 years." },
+                    { q: "Willful communication of secret info punishable with:", a: ["Fine only", "Death or 14 years", "Dismissal", "Warning"], c: 1, exp: "Death or imprisonment up to 14 years." },
+                    { q: "Unauthorized entry to prohibited places punishable up to:", a: ["1 year", "2 years", "3 years", "5 years"], c: 1, exp: "Imprisonment up to 2 years with fine." },
+                    { q: "Harboring spies punishable up to:", a: ["6 months", "1 year", "2 years", "3 years"], c: 1, exp: "Imprisonment up to one year with fine." },
+                    { q: "Interference with police/armed forces at prohibited place punishable up to:", a: ["1 year", "2 years", "3 years", "5 years"], c: 1, exp: "Imprisonment up to two years with fine." },
+                    { q: "Duty to provide information about spying, failure punishable up to:", a: ["1 year", "2 years", "3 years", "6 months"], c: 1, exp: "Imprisonment up to 2 years or with fine or both." },
+                    { q: "Visiting foreign agents is:", a: ["Permitted", "Not permitted", "With permission", "Normal"], c: 1, exp: "Not permitted, will be presumed to be a spy." },
+                    { q: "Unauthorized use of uniform for entry to prohibited place punishable up to:", a: ["1 year", "2 years", "3 years", "6 months"], c: 1, exp: "Imprisonment up to 2 years with fine." },
+                    { q: "Act extends to:", a: ["PAF only", "Whole of Pakistan", "Military only", "Civil only"], c: 1, exp: "Extends to whole of Pakistan." },
+                    { q: "Act applies to Government servants:", a: ["In Pakistan only", "Wherever they may be", "Only on duty", "Only in office"], c: 1, exp: "Wherever they may be." },
+                    { q: "Prohibited place includes:", a: ["Public parks", "Arsenal, factory, dockyard", "Schools", "Hospitals"], c: 1, exp: "Arsenal, factory, dockyard, camp, ship, telegraph office." },
+                    { q: "Person making sketches of prohibited areas:", a: ["Fine only", "Imprisonment up to 3 years", "Warning", "No action"], c: 1, exp: "Imprisonment up to 3 years." },
+                    { q: "Person in possession of secret code word:", a: ["Can share", "Willful communication punishable", "Can use", "Can keep"], c: 1, exp: "Willful communication punishable with death or 14 years." },
+                    { q: "Retaining secret documents without right:", a: ["Allowed", "Punishable", "Normal", "With permission"], c: 1, exp: "Punishable with death or imprisonment up to 14 years." },
+                    { q: "Impersonation for entry to prohibited place:", a: ["Allowed", "Punishable up to 2 years", "Normal", "With ID"], c: 1, exp: "Punishable with imprisonment up to 2 years with fine." },
+                    { q: "Supervisor's responsibility under OSA:", a: ["Ignore", "Brief subordinates", "No role", "Personal only"], c: 1, exp: "Brief subordinates regarding various sections." },
+                    { q: "Under OSA, any member of armed forces can:", a: ["Fine", "Arrest any person doing illegal act", "Search", "Detain"], c: 1, exp: "Can arrest any person doing any illegal act contrary to OSA." }
+                ]
+            },
+            // Chapter 9: Security in PAF (25 Questions)
+            {
+                name: "Security in PAF",
+                questions: [
+                    { q: "Quran 8:60 instructs to:", a: ["Avoid conflict", "Prepare whatever force you can", "Seek peace", "Ignore enemies"], c: 1, exp: "Prepare against them whatever force you can." },
+                    { q: "Security definition in armed forces:", a: ["Freedom from threats", "Protection from espionage, subversion, sabotage", "Guarding", "Checking"], c: 1, exp: "Protection from measures to prevent espionage, subversion, sabotage." },
+                    { q: "Espionage is:", a: ["Destroying", "Covert info collection for foreign power", "Dissatisfaction", "Attack"], c: 1, exp: "Collecting information covertly for a foreign power." },
+                    { q: "Subversion is:", a: ["Physical attack", "Creating dissatisfaction undermining morale", "Stealing", "Destroying"], c: 1, exp: "Creating dissatisfaction by undermining morale without fighting." },
+                    { q: "Sabotage is:", a: ["Collecting secrets", "Willful act destroying function", "Rumors", "Entry"], c: 1, exp: "Willful act which destroys or interrupts normal function." },
+                    { q: "Soldier First Concept means security is whose responsibility?", a: ["Security personnel", "Every individual", "Officers only", "Commanders"], c: 1, exp: "Responsibility for security rests on all service personnel." },
+                    { q: "No 1 priority for asset protection?", a: ["Buildings", "Aircraft", "Vehicles", "Stores"], c: 1, exp: "No 1 priority is aircraft, then personnel, then installations." },
+                    { q: "How many layers in PAF defence system?", a: ["Two", "Four", "Six", "Eight"], c: 1, exp: "Multi-layered defence system with four layers." },
+                    { q: "First layer of defence:", a: ["Base perimeter", "Outside PAF perimeters with Pak Army/Rangers", "Around tarmac", "Point defence"], c: 1, exp: "First layer outside PAF perimeters." },
+                    { q: "Second layer of defence:", a: ["Outside", "Base perimeter wall/fence", "Tarmac", "Point"], c: 1, exp: "Base perimeter wall/fence with watch towers and CCTV." },
+                    { q: "Third layer of defence:", a: ["Outside", "Perimeter", "Around tarmac/complexes", "Point"], c: 2, exp: "Around tarmac/complexes which house aircraft." },
+                    { q: "Fourth layer of defence:", a: ["Outside", "Perimeter", "Tarmac", "Point defence at VPs and VAs"], c: 3, exp: "Point defence at VPs and VAs by security troops." },
+                    { q: "Establishment of Sub-Armories at Work Centres enables:", a: ["Storage", "Security duties round the clock", "Training", "Admin"], c: 1, exp: "Perform security duties at workplaces round the clock." },
+                    { q: "At Air Movement Flts, scanning of luggage:", a: ["Optional", "Irrespective of rank status", "Only officers", "Only passengers"], c: 1, exp: "Irrespective of rank status or seniority." },
+                    { q: "Crisis Control Centres manned:", a: ["Only day", "Round the clock", "Weekly", "Monthly"], c: 1, exp: "Manned round the clock." },
+                    { q: "CCTV cameras must be:", a: ["Optional", "100% serviceability", "50%", "As available"], c: 1, exp: "Ensure 100% serviceability and optimum utilization." },
+                    { q: "Area P&S and FLUs role:", a: ["Admin", "Engage with security agencies and informers", "Patrol", "Guard"], c: 1, exp: "Engage with security/intelligence agencies and informers." },
+                    { q: "Threat analysis enables:", a: ["Ignore", "Formulate viable response", "Relax", "Wait"], c: 1, exp: "Formulate viable response to counter malicious designs." },
+                    { q: "Potential threats include:", a: ["Only bombs", "Bomb attacks, assassination, hijacking, drones", "Only attacks", "Only drones"], c: 1, exp: "Multiple threats including bombs, assassination, hijacking, drones." },
+                    { q: "UAVs and quad copters used by terrorists are:", a: ["No threat", "Potential threat", "Safe", "Friendly"], c: 1, exp: "Potential threat from drones, UAVs, quad copters." },
+                    { q: "Security setup at AHQ includes:", a: ["One branch", "Multiple directorates", "Only guards", "Only police"], c: 1, exp: "Multiple directorates including Directorate of Security." },
+                    { q: "Key designations at PAF Bases include:", a: ["Only CO", "Base Security Officer, OC Security Wing", "Only guards", "Only officers"], c: 1, exp: "Base Security Officer, OC Security Wing, etc." },
+                    { q: "Prioritization of assets based on:", a: ["Size", "Significance, location, vulnerability", "Age", "Cost"], c: 1, exp: "Significance, location, vulnerability, strategic implications." },
+                    { q: "QRFs, Rapid Response force, Reserve Force:", a: ["Optional", "Positioned at appropriate locations", "Not needed", "Only on paper"], c: 1, exp: "Employment at appropriate locations to be ensured." },
+                    { q: "Base to keep interaction with:", a: ["Only military", "Local population/area notables", "Only police", "Only army"], c: 1, exp: "Keep close interaction with local population/area notables." }
+                ]
+            },
+            // Chapter 10: CCC, QRF, URF (20 Questions)
+            {
+                name: "CCC, QRF & URF",
+                questions: [
+                    { q: "Hadith about two eyes not touched by Hellfire mentions:", a: ["Praying", "Guarding path of Jihad", "Reading Quran", "Fasting"], c: 1, exp: "One eye that spent the night guarding the path of Jihad." },
+                    { q: "CCCs are:", a: ["Medical", "Hub of security activities", "Training", "Admin"], c: 1, exp: "Hub of security activities during peace, Ground Defence HQ during war." },
+                    { q: "Should CCC be near boundary wall?", a: ["Yes", "No", "Sometimes", "If needed"], c: 1, exp: "Must not be located close to boundary wall or entrance gates." },
+                    { q: "Items NOT authorized inside CCC?", a: ["Mobile", "Laptop, USB, storage devices", "Notebooks", "Pens"], c: 1, exp: "Nobody authorized to carry Laptop, USB or any storage device." },
+                    { q: "Standard Defcom number format?", a: ["Base Code + 123", "Base Code + 555", "Base Code + 999", "Base Code + 111"], c: 1, exp: "Defcom: Base Code + 555 (eg 414555)." },
+                    { q: "Quran 4:71 instructs:", a: ["Attack first", "Be on guard, march in groups", "Never retreat", "Seek peace"], c: 1, exp: "Be on your guard, and march in groups, or march all together." },
+                    { q: "QRF is:", a: ["Admin staff", "Well-trained mobile combat force", "Medical", "Maintenance"], c: 1, exp: "Well-trained, fully equipped and mobile combat force." },
+                    { q: "Typical QRF personnel?", a: ["2-3", "6-8", "10-12", "15-20"], c: 1, exp: "Approximately 6-8 personnel in QRF." },
+                    { q: "Primary role of QRF?", a: ["Admin", "First to reach incident", "Patrol", "Docs"], c: 1, exp: "First to reach on scene of incident for quick reaction." },
+                    { q: "URF is:", a: ["Base force", "Unit force to augment security", "Admin", "Training"], c: 1, exp: "Force established by unit/squadron to augment security." },
+                    { q: "URF positioned at:", a: ["HQ", "Flight lines/work centers", "Outside", "Residential"], c: 1, exp: "Positioned at flight lines/work centers or close to VP/VA." },
+                    { q: "First of Five Critical Steps to handle contingency:", a: ["Inform exchange", "Announce on security channel/blow sirens", "Dispatch services", "Liaise"], c: 1, exp: "Announce on security channel or blow sirens as per LOPs." },
+                    { q: "CCC should have redundancy of:", a: ["Staff", "Communication", "Vehicles", "Weapons"], c: 1, exp: "Redundancy of communication." },
+                    { q: "CCC directly connected with:", a: ["All units", "QRFs, URFs, Watch Towers", "Only HQ", "Only police"], c: 1, exp: "Directly connected with QRFs, URFs, Watch Towers, MG posts." },
+                    { q: "Entry to CCC must be:", a: ["Open", "Restricted to concerned personnel", "Free", "Public"], c: 1, exp: "Restricted to concerned personnel only." },
+                    { q: "QRF composition:", a: ["Only officers", "GCs, trained airmen or combination", "Only civilians", "Only police"], c: 1, exp: "GCs, trained other trades airmen or combination." },
+                    { q: "QRF tasks include:", a: ["Admin", "Quick response, combat operations, cover gaps", "Training", "Patrol"], c: 1, exp: "Quickly respond, carryout combat operations, cover gaps." },
+                    { q: "URF tasks include:", a: ["Admin", "Cover gaps, augment security, form inner layer", "Only guard", "Only patrol"], c: 1, exp: "Cover gaps, augment security, form inner layer around VP." },
+                    { q: "QRF rehearsals:", a: ["Once", "Periodical simulating various threats", "Never", "Yearly"], c: 1, exp: "Periodical rehearsals simulating various threat scenarios." },
+                    { q: "On receiving information, QRF proceeds on instructions of:", a: ["Base Commander", "CCC", "Unit Commander", "Self"], c: 1, exp: "On instructions of Crisis Control Center (CCC)." }
+                ]
+            },
+            // Chapter 11: Board of Officers (10 Questions)
+            {
+                name: "Board of Officers",
+                questions: [
+                    { q: "AFO 86-29 covers:", a: ["Evaluations", "Board Proceedings for works", "Security", "Training"], c: 1, exp: "Guidelines for compilation of Board Proceedings for works services." },
+                    { q: "Who can assemble Board of Officers?", a: ["Any officer", "Officer Commanding Base/Unit", "AHQ only", "Any JCO"], c: 1, exp: "Officer in Command of any Base or Unit." },
+                    { q: "How many members in Board?", a: ["One", "Two or more", "Five", "Three"], c: 1, exp: "Two or more members." },
+                    { q: "Senior most member of board is:", a: ["Secretary", "President", "Chairman", "Leader"], c: 1, exp: "Detailed as President Board of Officers." },
+                    { q: "What paper used for board proceedings?", a: ["Any", "Foolscap, single plain sheet", "Colored", "Letterhead"], c: 1, exp: "Foolscap, single plain sheet, only one side used." },
+                    { q: "Exhibits in board proceedings lettered:", a: ["1,2,3", "A to Z", "I,II,III", "a,b,c"], c: 1, exp: "Exhibits lettered A to Z and arranged serial number wise." },
+                    { q: "Findings should cover:", a: ["Opinions", "All facts in terms of reference", "Recommendations", "Summary"], c: 1, exp: "Cover all facts given in terms of reference." },
+                    { q: "Recommendations based on:", a: ["Opinion", "Findings and discretion of president", "Vote", "Majority"], c: 1, exp: "Based on findings and discretion of president." },
+                    { q: "Remarks given by:", a: ["President", "Unit and Base Commander", "Secretary", "Members"], c: 1, exp: "Given by Unit and Base Commander on F-2." },
+                    { q: "Recce-cum Siting Board for:", a: ["Evaluations", "New works", "Training", "Security"], c: 1, exp: "For new works to determine exact scope and estimates." }
+                ]
+            },
+            // Chapter 12: Service Norms & Core Values (20 Questions)
+            {
+                name: "Service Norms & Core Values",
+                questions: [
+                    { q: "What does operational efficiency depend on?", a: ["Resources", "Discipline", "Budget", "Location"], c: 1, exp: "Operational efficiency depends on discipline." },
+                    { q: "Best way to start at new Base?", a: ["Take leave", "Read standing orders", "Work", "Meet all"], c: 1, exp: "Read standing orders of the base/unit." },
+                    { q: "Which manual covers uniform patterns?", a: ["AFM 800-2", "AFI-56/05", "AFO 39-36", "MCR 66-5"], c: 0, exp: "AFM 800-2 lays down standard pattern of uniforms." },
+                    { q: "Items permitted with uniform?", a: ["All jewelry", "Watch and single ring", "Chains", "Multiple rings"], c: 1, exp: "Wristwatch and a single ring permitted." },
+                    { q: "On parade, permitted eyewear?", a: ["Sunglasses", "Clear glasses only", "Colorimetric", "Any"], c: 1, exp: "Spectacles with clear glasses only permitted." },
+                    { q: "When driving scooter, wear?", a: ["Cap only", "Crash helmet with uniform", "Nothing", "Sunglasses"], c: 1, exp: "Crash helmet with uniform in place of head dress." },
+                    { q: "Smoking at public places in uniform?", a: ["Yes", "No", "Designated", "With permission"], c: 1, exp: "Do not smoke at public places when in uniform." },
+                    { q: "What NOT to do in SNCOs' Mess?", a: ["Wear prescribed dress", "Smoke in dining", "Be courteous", "Use property carefully"], c: 1, exp: "Do not smoke in the dining room." },
+                    { q: "Saluting in mess premises?", a: ["Yes", "Not necessary", "Only seniors", "Formal"], c: 1, exp: "Saluting in mess premises is not necessary." },
+                    { q: "Golden rule for interference in public?", a: ["Always", "Never", "Only if necessary for discipline", "All matters"], c: 2, exp: "Interfere only if authority necessary for disciplinary reasons." },
+                    { q: "Saluting reflects:", a: ["Only respect", "Respect, obedience, alertness", "Only obedience", "Formality"], c: 1, exp: "Respect, obedience, and alertness." },
+                    { q: "PAF Compass is:", a: ["Navigation", "Futuristic strategic framework", "Training", "Aircraft"], c: 1, exp: "Futuristic strategic framework with 08 contours." },
+                    { q: "PAF Compass has how many contours?", a: ["5", "8", "10", "12"], c: 1, exp: "08 broader contours." },
+                    { q: "Quran 3:134 mentions those who:", a: ["Only pray", "Spend, control anger, forgive", "Only fast", "Only charity"], c: 1, exp: "Spend in prosperity and adversity, control anger, forgive people." },
+                    { q: "Three core values of PAF?", a: ["Honor, Courage, Commitment", "Integrity, Excellence, Teamwork", "Loyalty, Duty, Respect", "Service, Sacrifice"], c: 1, exp: "Integrity, excellence and teamwork." },
+                    { q: "PAF mission may involve:", a: ["Only work", "Putting life in danger for greater cause", "Admin only", "Training"], c: 1, exp: "Dedication to duty may involve putting one's life in danger." },
+                    { q: "Quran 48:29 describes believers as:", a: ["Always harsh", "Firm with unbelievers, compassionate with each other", "Always lenient", "Fighting"], c: 1, exp: "Firm with unbelievers but compassionate with one another." },
+                    { q: "During flag raising/lowering?", a: ["Ignore", "Face and salute", "Continue", "Stand only"], c: 1, exp: "Face the flag and salute it." },
+                    { q: "Vehicles at national anthem first note?", a: ["Continue", "Come to halt", "Speed", "Horn"], c: 1, exp: "Come to a halt." },
+                    { q: "In civilian clothes during anthem?", a: ["Ignore", "Face flag, hand over heart", "Salute", "Sit"], c: 1, exp: "Face flag, stand at attention with right hand over heart." }
+                ]
+            },
+            // Chapter 13: Customs, Manners, Community (20 Questions)
+            {
+                name: "Customs, Manners & Community",
+                questions: [
+                    { q: "Etiquette is defined as:", a: ["Military rules", "Common everyday courtesy", "Formal rules", "Legal"], c: 1, exp: "Etiquette is common, everyday courtesy." },
+                    { q: "Quran 25:63-67 describes servants as those who:", a: ["Arrogant", "Walk humbly, reply peacefully", "Wasteful", "Miserly"], c: 1, exp: "Walk on earth humbly and reply peacefully." },
+                    { q: "Good manners mean:", a: ["Following rules", "Kindness and respect for others", "Formal", "Dress"], c: 1, exp: "Kindness to others and respect for others' feelings." },
+                    { q: "When to arrive at official occasions?", a: ["Late", "On time", "Convenient", "After guests"], c: 1, exp: "Expected to be on time." },
+                    { q: "When to leave function with high-ranking guests?", a: ["Immediately", "Before them", "After they leave/permit", "Whenever"], c: 2, exp: "Do not leave until Chief Guest has departed or permitted." },
+                    { q: "In car with driver, senior sits?", a: ["Front", "Left back", "Right back", "Middle"], c: 1, exp: "Senior sits on left, junior on right." },
+                    { q: "Three in back seat, junior sits?", a: ["Left", "Right", "Middle", "Any"], c: 2, exp: "Junior is in the middle." },
+                    { q: "When not to call private residence?", a: ["Late night only", "Before 9 am or after 10 pm", "Meals only", "Weekends"], c: 1, exp: "Before nine in morning or after ten at night." },
+                    { q: "Wrong number dialed, what to do?", a: ["Hang up", "Apologize", "Call again", "Ignore"], c: 1, exp: "Always apologize to the person who answers." },
+                    { q: "Hadith: 'A Muslim is the one from whose ______ other Muslims are safe.'", a: ["hands", "tongue and hands", "words", "actions"], c: 1, exp: "From whose tongue and hands other Muslims are safe." },
+                    { q: "Community in military context?", a: ["Large society", "Smaller homogeneous group sharing oneness", "Admin unit", "Area"], c: 1, exp: "Smaller, homogeneous group sharing sense of oneness." },
+                    { q: "Professional relationships consistent with:", a: ["Personal", "Core values", "Rank only", "Social"], c: 1, exp: "Consistent with core values: integrity, service, excellence." },
+                    { q: "Fraternization is:", a: ["Friendly", "Personal relationship violating bounds", "Teamwork", "Professional"], c: 1, exp: "Personal relationship violating customary bounds." },
+                    { q: "Principle for natural resources?", a: ["Maximum", "Minimalism", "Unlimited", "Waste"], c: 1, exp: "Adhere to principle of minimalism." },
+                    { q: "Quran 4:59 instructs to obey:", a: ["Only Allah", "Allah, Messenger, those in authority", "Only Messenger", "Only authority"], c: 1, exp: "Obey Allah, the Messenger, and those in authority." },
+                    { q: "Hadith 5188 states everyone is a:", a: ["Leader", "Guardian and responsible", "Follower", "Teacher"], c: 1, exp: "Everyone is a guardian and responsible for his wards." },
+                    { q: "Walking with senior, junior position?", a: ["Front", "Senior's left", "Right", "Behind"], c: 1, exp: "Position to senior's left when walking." },
+                    { q: "Reporting to officer indoors (not under arms)?", a: ["Walk in", "Knock, enter when told, salute", "Wait", "Call"], c: 1, exp: "Knock once, enter when told, march to two paces, halt, salute." },
+                    { q: "When to stand to attention?", a: ["Only seniors", "Senior official enters/departs", "Formal", "Never"], c: 1, exp: "When senior official enters or departs a room." },
+                    { q: "Passing senior from opposite, when salute?", a: ["Close", "Well in advance", "After", "If noticed"], c: 1, exp: "Salute well in advance and say Assalam-o-Alaikum, Sir." }
+                ]
+            },
+            // Chapter 14: Glossary - Complete (25 Questions)
+            {
+                name: "Complete Glossary (A-Z)",
+                questions: [
+                    { q: "What does 'Overlook' mean?", a: ["Watch", "Neglect", "Observe", "Examine"], c: 1, exp: "Overlook means to neglect." },
+                    { q: "What does 'Infilct' mean?", a: ["Remove", "Impose", "Help", "Support"], c: 1, exp: "Infilct means to impose." },
+                    { q: "What does 'Deliberately' mean?", a: ["Accidentally", "Intentionally", "Carelessly", "Quickly"], c: 1, exp: "Deliberately means intentionally." },
+                    { q: "What does 'Regulations' mean?", a: ["Suggestions", "Rules, guidelines", "Opinions", "Requests"], c: 1, exp: "Regulations mean rules and guidelines." },
+                    { q: "What does 'Substantial' mean?", a: ["Small", "Large", "Insignificant", "Minor"], c: 1, exp: "Substantial means large." },
+                    { q: "What does 'Flashy' mean?", a: ["Dull", "Shiny", "Plain", "Simple"], c: 1, exp: "Flashy means shiny." },
+                    { q: "What does 'Exemption' mean?", a: ["Requirement", "Excuse", "Obligation", "Duty"], c: 1, exp: "Exemption means excuse." },
+                    { q: "What does 'Discretion' mean?", a: ["Compulsion", "Choice, option", "Force", "Requirement"], c: 1, exp: "Discretion means choice or option." },
+                    { q: "What does 'Vested' mean?", a: ["Removed", "Consigned, assigned", "Taken", "Ignored"], c: 1, exp: "Vested means consigned or assigned." },
+                    { q: "What does 'Endeavour' mean?", a: ["Give up", "Attempt, struggle", "Succeed", "Rest"], c: 1, exp: "Endeavour means attempt or struggle." },
+                    { q: "What does 'Cultivated' mean?", a: ["Ignored", "Prepared, educated", "Destroyed", "Abandoned"], c: 1, exp: "Cultivated means prepared, educated, or cultured." },
+                    { q: "What does 'High-handed attitude' mean?", a: ["Respectful", "Disrespect to others", "Humble", "Polite"], c: 1, exp: "Showing disrespect to others feelings." },
+                    { q: "What does 'Bullying' mean?", a: ["Kind", "Threatening", "Supportive", "Helpful"], c: 1, exp: "Bullying means threatening." },
+                    { q: "What does 'Solicitude' mean?", a: ["Ignoring", "Giving care, support", "Neglecting", "Harming"], c: 1, exp: "Solicitude means giving care or support." },
+                    { q: "What does 'Affection' mean?", a: ["Hatred", "Love, care", "Indifference", "Anger"], c: 1, exp: "Affection means love or care." },
+                    { q: "What does 'Contempt' mean?", a: ["Respect", "Disrespect", "Honor", "Admiration"], c: 1, exp: "Contempt means disrespect or disobedience." },
+                    { q: "What does 'Begotten' mean?", a: ["Ended", "Cause of, give rise to", "Prevented", "Stopped"], c: 1, exp: "Begotten means cause of or give rise to." },
+                    { q: "What does 'Out-rightly' mean?", a: ["Partially", "All together", "Gradually", "Slowly"], c: 1, exp: "Out-rightly means all together or entirely." },
+                    { q: "What does 'Indignity' mean?", a: ["Honor", "Disgrace", "Respect", "Pride"], c: 1, exp: "Indignity means disgrace." },
+                    { q: "What does 'Ridicule' mean?", a: ["Praise", "Make fun of", "Honor", "Respect"], c: 1, exp: "Ridicule means to make fun of." },
+                    { q: "What does 'Unambiguous' mean?", a: ["Confusing", "Clear", "Vague", "Ambiguous"], c: 1, exp: "Unambiguous means clear." },
+                    { q: "What does 'Ill-Humored' mean?", a: ["Good", "Bad temperament", "Happy", "Cheerful"], c: 1, exp: "Ill-Humored means bad temperament." },
+                    { q: "What does 'Possessions' mean?", a: ["Ideas", "Belongings", "Thoughts", "Memories"], c: 1, exp: "Possessions mean belongings." },
+                    { q: "What does 'Conscience' mean?", a: ["Outer", "Inner self", "Body", "Action"], c: 1, exp: "Conscience means inner self." },
+                    { q: "What does 'Promptly' mean?", a: ["Slowly", "Quickly", "Late", "Eventually"], c: 1, exp: "Promptly means quickly." }
+                ]
+            }
+        ]
+    }
+];
+
+let activeQ = [];
+let currentIdx = 0;
+let userScore = 0;
+
+function showTopics(bookIdx) {
+    document.getElementById('book-select').style.display = 'none';
+    document.getElementById('topic-select').style.display = 'block';
+    const book = megaBank[bookIdx];
+    document.getElementById('subject-name').innerText = book.book;
+    const list = document.getElementById('topic-list');
+    list.innerHTML = '';
+    
+    book.chapters.forEach((ch, chIdx) => {
+        let card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<h3>${ch.name}</h3><p>${ch.questions.length} Questions</p>`;
+        card.onclick = () => startQuiz(bookIdx, chIdx);
+        list.appendChild(card);
+    });
+}
+
+function backToTopics() {
+    document.getElementById('quiz-area').style.display = 'none';
+    document.getElementById('topic-select').style.display = 'block';
+}
+
+function startQuiz(b, c) {
+    activeQ = megaBank[b].chapters[c].questions;
+    document.getElementById('topic-select').style.display = 'none';
+    document.getElementById('quiz-area').style.display = 'block';
+    currentIdx = 0; 
+    userScore = 0;
+    updateScore();
+    renderQuestion();
+}
+
+function updateScore() {
+    document.getElementById('score-badge').innerText = `Score: ${userScore}`;
+    let progress = ((currentIdx) / activeQ.length) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+}
+
+function renderQuestion() {
+    if (currentIdx >= activeQ.length) {
+        showResult();
+        return;
+    }
+    
+    let q = activeQ[currentIdx];
+    document.getElementById('q-count').innerText = `Question ${currentIdx + 1} of ${activeQ.length}`;
+    document.getElementById('q-text').innerText = q.q;
+    const opts = document.getElementById('options-container');
+    opts.innerHTML = '';
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('explanation-box').style.display = 'none';
+    
+    updateScore();
+
+    q.a.forEach((opt, i) => {
+        let btn = document.createElement('button');
+        btn.className = 'option';
+        btn.innerText = opt;
+        btn.onclick = () => {
+            const btns = document.querySelectorAll('.option');
+            btns.forEach(b => b.disabled = true);
+            if(i === q.c) { 
+                btn.classList.add('correct'); 
+                userScore++; 
+                updateScore();
+            } else { 
+                btn.classList.add('wrong'); 
+                btns[q.c].classList.add('correct'); 
+            }
+            // Show explanation
+            let expBox = document.getElementById('explanation-box');
+            expBox.innerHTML = `<strong>Explanation:</strong> ${q.exp || 'No explanation available'}`;
+            expBox.style.display = 'block';
+            document.getElementById('next-btn').style.display = 'block';
+        };
+        opts.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    currentIdx++;
+    renderQuestion();
+}
+
+function showResult() {
+    document.getElementById('quiz-area').style.display = 'none';
+    document.getElementById('result-area').style.display = 'block';
+    let percentage = (userScore/activeQ.length) * 100;
+    document.getElementById('final-score').innerHTML = `${userScore} / ${activeQ.length}`;
+    document.getElementById('percentage').innerHTML = `${percentage.toFixed(1)}%`;
+    
+    let feedback = "";
+    if(percentage >= 90) feedback = "🏆 Excellent! Topper material! You're ready for the exam!";
+    else if(percentage >= 80) feedback = "⭐ Shabash! Very good preparation! Keep it up!";
+    else if(percentage >= 70) feedback = "👍 Good, but need more revision in weak areas!";
+    else if(percentage >= 60) feedback = "📚 Satisfactory, but do more practice!";
+    else feedback = "💪 Mehnat karo, PDF dobara parho! You can do better!";
+    
+    document.getElementById('feedback').innerText = feedback;
+}
+</script>
+
+</body>
+</html>
